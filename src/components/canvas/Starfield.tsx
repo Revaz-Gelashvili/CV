@@ -52,8 +52,8 @@ export function Starfield() {
   });
 
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 bg-[#050508]" aria-hidden="true">
-      <div className="absolute inset-0 bg-[radial-gradient(80%_50%_at_50%_-10%,rgba(91,92,246,0.22),transparent_70%)]" />
+    <div className="starfield-bg pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
+      <div className="starfield-glow absolute inset-0" />
       <canvas ref={ref} className="absolute inset-0 h-full w-full" />
     </div>
   );

@@ -11,8 +11,11 @@
   --color-deep: #0a0024;
   --color-plum: #15003b;
 
-  --font-sans: "Plus Jakarta Sans", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans:
+    "Manrope Variable", "Noto Sans Georgian Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", "Noto Sans Georgian Variable", ui-monospace, SFMono-Regular, Menlo,
+    monospace;
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-float: float 7s ease-in-out infinite;
@@ -69,7 +72,7 @@
     margin: 0;
     min-height: 100vh;
     line-height: 1.6;
-    color: #fff;
+    color: var(--color-white);
     /* Transparent so the fixed star field (z-index -10) shows through. */
     background-color: transparent;
     font-family: var(--font-sans);

@@ -6,10 +6,24 @@
     <title>Revaz Gelashvili — Front-End Developer</title>
     <meta
       name="description"
-      content="Revaz Gelashvili — Front-End Developer (React, TypeScript, Tailwind CSS). Portfolio, projects, skills and contacts."
+      content="Revaz Gelashvili — Junior+ Front-End Developer from Tbilisi (React, TypeScript, Tailwind CSS). Portfolio, projects, skills, education and contacts."
     />
     <meta name="author" content="Revaz Gelashvili" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#050508" />
+    <script>
+      // Apply the theme before first paint (no flash): saved choice, else the
+      // device's colour scheme. Mirrors readStoredTheme() in src/theme/theme.ts.
+      try {
+        var saved = localStorage.getItem("cv-theme");
+        var light = saved
+          ? saved === "light"
+          : window.matchMedia("(prefers-color-scheme: light)").matches;
+        if (light) {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.style.colorScheme = "light";
+        }
+      } catch (e) {}
+    </script>
     <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://revaz-gelashvili.github.io/CV/" />
@@ -19,7 +33,7 @@
     <meta property="og:title" content="Revaz Gelashvili — Front-End Developer" />
     <meta
       property="og:description"
-      content="Portfolio: React, TypeScript, Tailwind CSS. Projects, skills and contacts."
+      content="Pixel-perfect, responsive interfaces in React and TypeScript. Projects, skills, education and contacts."
     />
     <meta property="og:url" content="https://revaz-gelashvili.github.io/CV/" />
     <meta property="og:image" content="https://revaz-gelashvili.github.io/CV/og-image.jpg" />
@@ -36,7 +50,12 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Revaz Gelashvili",
-        "jobTitle": "Front-End Developer",
+        "jobTitle": "Junior+ Front-End Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tbilisi",
+          "addressCountry": "GE"
+        },
         "url": "https://revaz-gelashvili.github.io/CV/",
         "knowsAbout": [
           "React",
@@ -55,13 +74,6 @@
         ]
       }
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans:wght@300;400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700;900&display=swap"
-    />
   </head>
   <body data-lang="en">
     <noscript>

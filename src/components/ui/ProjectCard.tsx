@@ -3,11 +3,16 @@ import type { Project } from "@/data/projects";
 import { cn } from "@/lib/cn";
 import { trackSpotlight } from "@/lib/spotlight";
 import { ArrowUpRight, Code } from "./Icons";
+import { ProjectCover } from "./ProjectCover";
 
 export function ProjectCard({ project }: { project: Project }) {
   const { t } = useTranslation();
   const title = t(`projects.${project.id}.title`);
   const featured = project.featured === true;
+  const url = new URL(project.live);
+  const host = url.hostname.endsWith("github.io")
+    ? `github.io/${url.pathname.split("/")[1] ?? ""}`
+    : url.hostname.replace(/^www\./, "");
 
   return (
     <article
@@ -15,29 +20,24 @@ export function ProjectCard({ project }: { project: Project }) {
       className={cn(
         "spotlight glass group flex h-full flex-col overflow-hidden rounded-3xl p-3 transition-transform duration-500 sm:p-4",
         "hover:-translate-y-1",
-        featured &&
-          "featured-card border-indigo/40 bg-gradient-to-br from-[#3b2fd6]/90 via-[#2a1f9e]/80 to-[#120d45]/90 sm:p-5",
+        featured && "featured-card theme-dark border-indigo/40 sm:p-5",
       )}
     >
       <div
         className={cn(
-          "relative overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/[0.06]",
+          "relative overflow-hidden rounded-2xl ring-1 ring-white/[0.08]",
           featured && "lg:min-h-0 lg:flex-1",
         )}
       >
-        <img
-          src={project.image}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width="1200"
-          height="620"
+        <ProjectCover
+          kind={project.cover}
+          label={host}
+          featured={featured}
           className={cn(
-            "aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]",
+            "aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-[1.03]",
             featured && "lg:absolute lg:inset-0 lg:aspect-auto lg:h-full",
           )}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
         {featured && (
           <span className="absolute top-3 left-3 rounded-full bg-gradient-to-r from-lavender to-violet px-3 py-1 font-mono text-[0.7rem] font-bold tracking-wider text-plum uppercase shadow-[0_0_20px_rgba(161,53,255,0.5)]">
             {t("projects.featured")}

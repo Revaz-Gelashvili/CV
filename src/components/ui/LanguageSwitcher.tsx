@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { LANGUAGE_LABELS, LANGUAGES } from "@/i18n/config";
 import { useLanguage } from "@/i18n/useLanguage";
 import { cn } from "@/lib/cn";
+import { originOf, withWave } from "@/lib/wave";
 
 /** Segmented EN / RU / KA control. */
 export function LanguageSwitcher({ className }: { className?: string }) {
@@ -27,7 +28,9 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             aria-checked={active}
             aria-label={LANGUAGE_LABELS[lng]}
             title={LANGUAGE_LABELS[lng]}
-            onClick={() => setLanguage(lng)}
+            onClick={(e) => {
+              if (!active) withWave(() => setLanguage(lng), originOf(e.currentTarget));
+            }}
             className={cn(
               "h-8 min-w-9 rounded-lg px-2 font-mono text-xs font-semibold tracking-wider uppercase transition-colors",
               active

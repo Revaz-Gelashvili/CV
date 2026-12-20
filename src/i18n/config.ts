@@ -30,7 +30,16 @@ export function isLanguage(value: unknown): value is Language {
   return typeof value === "string" && (LANGUAGES as readonly string[]).includes(value);
 }
 
-/** Saved choice → browser preference → English. */
+/** Remembers a language the visitor picked by hand. */
+export function storeLanguage(lng: Language): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, lng);
+  } catch {
+    /* storage unavailable (private mode) */
+  }
+}
+
+/** Saved choice → device/browser languages (first supported one) → English. */
 export function detectLanguage(): Language {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);

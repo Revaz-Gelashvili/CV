@@ -1,11 +1,12 @@
 import { useTranslation } from "react-i18next";
-import Avatar from "@/assets/images/avatar.webp";
 import { navLinks } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useScrolled } from "@/hooks/useScrolled";
 import { cn } from "@/lib/cn";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { Command, MenuIcon } from "@/components/ui/Icons";
+import { Monogram } from "@/components/ui/Monogram";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface HeaderProps {
   menuOpen: boolean;
@@ -29,18 +30,12 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
           "mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 rounded-2xl border px-3 sm:px-4 md:h-16",
           "backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow,border-color] duration-300",
           scrolled
-            ? "border-white/10 bg-[#0b0b12]/85 shadow-[0_18px_40px_-18px_rgba(99,102,241,0.55)]"
+            ? "header-scrolled border-white/10 shadow-[0_18px_40px_-18px_rgba(99,102,241,0.55)]"
             : "border-white/[0.07] bg-white/[0.03]",
         )}
       >
         <a href="#top" className="group flex min-w-0 items-center gap-3">
-          <img
-            src={Avatar}
-            alt=""
-            width="44"
-            height="44"
-            className="h-9 w-9 shrink-0 rounded-full ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105 md:h-10 md:w-10"
-          />
+          <Monogram className="h-9 w-9 text-xs ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105 md:h-10 md:w-10" />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="truncate font-semibold text-lavender">{t("header.name")}</span>
             <span className="hidden truncate font-mono text-[0.7rem] tracking-wider text-white/50 sm:block">
@@ -80,12 +75,13 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
             <Command className="h-4 w-4" />
             <kbd className="font-mono text-xs">{isMac ? "⌘K" : "Ctrl K"}</kbd>
           </button>
+          <ThemeToggle />
           <div className="hidden sm:block">
             <LanguageSwitcher />
           </div>
           <a
             href="#contact"
-            className="hidden h-10 items-center rounded-xl bg-white px-4 text-sm font-semibold text-[#0b0b14] transition-transform hover:-translate-y-0.5 xl:inline-flex"
+            className="hidden h-10 items-center rounded-xl bg-white px-4 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 xl:inline-flex"
           >
             {t("header.link3")}
           </a>

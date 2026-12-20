@@ -19,7 +19,7 @@ export function Contact() {
       <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
         <Reveal>
           <p className="eyebrow mb-4">
-            <span className="text-white/40">05 /</span> {t("header.link3")}
+            <span className="text-white/40">06 /</span> {t("header.link3")}
           </p>
           <p className="font-semibold text-white/70">{t("header.name")}</p>
           <h2

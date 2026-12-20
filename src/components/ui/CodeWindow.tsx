@@ -37,26 +37,33 @@ const lines: ReactNode[] = [
     {"  "}
     <P>role</P>
     <U>: </U>
-    <S>Front-End Developer</S>
+    <S>Junior+ Front-End Developer</S>
     <U>,</U>
   </>,
   <>
     {"  "}
     <P>stack</P>
     <U>: [</U>
-    {list(["React", "TypeScript", "Tailwind CSS", "Sass"])}
+    {list(["React", "TypeScript", "Tailwind CSS", "SCSS", "Vite"])}
     <U>],</U>
   </>,
   <>
     {"  "}
-    <P>focus</P>
+    <P>background</P>
     <U>: </U>
-    <S>UI/UX</S>
+    <S>Business Administration</S>
     <U>,</U>
   </>,
   <>
     {"  "}
     <P>learning</P>
+    <U>: [</U>
+    {list(["Node.js", "Express.js", "WebRTC"])}
+    <U>],</U>
+  </>,
+  <>
+    {"  "}
+    <P>openToWork</P>
     <U>: </U>
     <B>true</B>
     <U>,</U>
@@ -72,7 +79,7 @@ export function CodeWindow({ className }: { className?: string }) {
     <div
       ref={ref}
       className={cn(
-        "code-window glass overflow-hidden rounded-2xl bg-[#0d0a18]/80 text-left shadow-[0_20px_60px_-20px_rgba(161,53,255,0.35)]",
+        "code-window theme-dark glass overflow-hidden rounded-2xl bg-[#0d0a18]/80 text-left shadow-[0_20px_60px_-20px_rgba(161,53,255,0.35)]",
         inView && "is-visible",
         className,
       )}

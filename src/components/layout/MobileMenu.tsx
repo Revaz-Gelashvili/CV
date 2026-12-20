@@ -50,7 +50,7 @@ export function MobileMenu({ open, onClose, onOpenPalette }: MobileMenuProps) {
         inert={!open}
         className={cn(
           "fixed top-0 right-0 z-[70] flex h-dvh w-[min(22rem,88vw)] flex-col md:hidden",
-          "border-l border-white/[0.06] bg-[radial-gradient(120%_60%_at_100%_0%,#1a0640_0%,#0a0a0a_70%)]",
+          "menu-panel border-l border-white/[0.06]",
           "pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-[0_0_40px_rgba(229,0,182,0.18)]",
           "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           open ? "translate-x-0" : "translate-x-full",

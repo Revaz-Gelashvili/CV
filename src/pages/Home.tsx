@@ -4,6 +4,7 @@ import { StackHub } from "@/components/sections/StackHub";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { About } from "@/components/sections/About";
+import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <Projects />
       <Skills />
       <About />
+      <Education />
       <Contact />
     </>
   );

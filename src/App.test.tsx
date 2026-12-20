@@ -12,7 +12,7 @@ describe("App", () => {
 
   it("renders every section and every project", async () => {
     await renderApp();
-    for (const id of ["projects", "skills", "about", "contact"]) {
+    for (const id of ["stack", "projects", "skills", "about", "education", "contact"]) {
       expect(document.getElementById(id)).not.toBeNull();
     }
     const list = document.querySelector("#projects ul")!;
@@ -77,5 +77,29 @@ describe("performance modes", () => {
     await user.click(toggle); // medium → low
     expect(document.documentElement.dataset.perf).toBe("low");
     expect(localStorage.getItem("cv-motion")).toBe("low");
+  });
+});
+
+describe("theme", () => {
+  it("switches to the light theme and remembers it", async () => {
+    const user = userEvent.setup();
+    await renderApp();
+    await user.click(screen.getByRole("button", { name: "Switch to light theme" }));
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(localStorage.getItem("cv-theme")).toBe("light");
+    await user.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+  });
+});
+
+describe("about", () => {
+  it("shows the local time in Tbilisi", async () => {
+    await renderApp();
+    const label = screen.getByText("Time in Tbilisi");
+    const time = label.parentElement!.querySelector("time")!;
+    const expected = new Date(time.dateTime).toLocaleTimeString("en-US", {
+      timeZone: "Asia/Tbilisi",
+    });
+    expect(time.textContent).toBe(expected);
   });
 });

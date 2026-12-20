@@ -12,8 +12,8 @@
     "commands": "Commands"
   },
   "hero": {
-    "title": "Front-End Developer & UI/UX Designer",
-    "description": "I build beautiful and functional web experiences with a focus on React, TypeScript, and modern UI/UX principles.",
+    "title": "Pixel-perfect interfaces in React & TypeScript",
+    "description": "I build fully responsive, visually engaging web apps — and bring a business administration background that keeps product goals in focus.",
     "button": "View my work",
     "greeting": "Hi, I'm",
     "secondary": "GitHub",
@@ -23,7 +23,7 @@
       "languages": "site languages"
     },
     "scroll": "Scroll",
-    "eyebrow": "Front-End Developer · React · TypeScript",
+    "eyebrow": "Junior+ Front-End Developer · Tbilisi",
     "accent": "Gelashvili",
     "cta": "Write to me"
   },
@@ -47,15 +47,15 @@
     },
     "saubari": {
       "title": "SaubariGE",
-      "description": "Anonymous chat for talking with strangers"
+      "description": "Full-stack anonymous voice chat: real-time, low-latency audio over peer-to-peer WebRTC connections."
     },
     "wishlist": {
       "title": "WishlistTV",
-      "description": "Find the movie you're looking for!"
+      "description": "Movie platform and search engine with authentication and a personal wishlist stored in Firebase."
     },
     "realEstateWebsite": {
       "title": "Real Estate Website",
-      "description": "A startup with a live website for renting or buying real estate in Georgia. Under development..."
+      "description": "A startup with a live website for renting or buying real estate in Georgia."
     },
     "subtitle": "Selected work — from study projects to a live startup.",
     "live": "Live",
@@ -64,12 +64,31 @@
   },
   "skills": {
     "title": "My Skills",
-    "subtitle": "Technologies I work with and my self-assessed level."
+    "subtitle": "Technologies I work with and my self-assessed level.",
+    "tools": "Tools & back-end",
+    "learning": "learning"
   },
   "about": {
     "title": "About Me",
-    "description": "I am a junior front-end developer, actively engaged in developing and studying this craft. I like to do everything thoroughly. I believe that only new experiences provide fertile ground for development.",
-    "localTime": "Local time"
+    "description": "I'm a 21-year-old front-end developer from Tbilisi focused on pixel-perfect, fully responsive interfaces. My stack is React, TypeScript and modern CSS; my studies in Business Administration add project management, planning and team communication, so I can align technical solutions with business goals. I learn fast and enjoy high standards.",
+    "localTime": "Time in Tbilisi",
+    "card": {
+      "role": "Junior+ Front-End Developer",
+      "location": "Tbilisi, Georgia",
+      "age": "21 years old",
+      "status": "Open to work",
+      "study": "Business Administration, TSU",
+      "languages": "Languages"
+    },
+    "languages": {
+      "ka": "Georgian",
+      "ru": "Russian",
+      "en": "English"
+    },
+    "level": {
+      "native": "Native",
+      "b1": "B1+"
+    }
   },
   "contact": {
     "title": "Let's build something together",
@@ -116,22 +135,68 @@
   },
   "stack": {
     "title": "What I bring to a team",
-    "subtitle": "From layout to production: clean code, thoughtful UI and fast pages on every device.",
-    "frontend": {
-      "title": "Front-End",
-      "desc": "React and TypeScript apps with clean, typed components"
+    "subtitle": "Engineering skills combined with a business mindset — from the brief to production.",
+    "business": {
+      "title": "Business-driven",
+      "desc": "I prioritise features by value, manage timelines and talk with technical and non-technical people alike."
     },
-    "uiux": {
-      "title": "UI / UX",
-      "desc": "Interfaces designed around the user, not the framework"
+    "adapt": {
+      "title": "Fast learner",
+      "desc": "I pick up new frameworks and tools quickly through constant self-study and independent problem-solving."
     },
-    "responsive": {
-      "title": "Responsive",
-      "desc": "Layouts that work from a 320 px phone to a 4K screen"
+    "precision": {
+      "title": "Visual precision",
+      "desc": "I turn design specs into accurate, clean and interactive components — pixel by pixel."
     },
-    "performance": {
-      "title": "Performance",
-      "desc": "Light assets and effects that adapt to the device"
+    "problem": {
+      "title": "Problem solving",
+      "desc": "I work through hard technical tasks on my own, logically — from WebRTC to REST API design."
+    },
+    "eyebrow": "Strengths"
+  },
+  "education": {
+    "title": "Education & training",
+    "subtitle": "A business degree in progress, plus focused courses in JavaScript, React and full-stack basics.",
+    "eyebrow": "Education",
+    "present": "Present",
+    "degree": "Degree",
+    "course": "Course",
+    "items": {
+      "tsu": {
+        "title": "Tbilisi State University (TSU)",
+        "subtitle": "Bachelor of Business Administration",
+        "note": "Transferred voluntarily from Georgian Technical University."
+      },
+      "gtu": {
+        "title": "Georgian Technical University (GTU)",
+        "subtitle": "Bachelor of Business Administration",
+        "note": "Started the business programme here before transferring to TSU."
+      },
+      "geolab": {
+        "title": "GeoLab (Georgian American University)",
+        "subtitle": "Certificate course: JavaScript & React.js",
+        "note": "JavaScript logic, state management, UI components and SPA architecture."
+      },
+      "mziuri": {
+        "title": "Mziuri IT School",
+        "subtitle": "Full-Stack Development, basic course",
+        "note": "Programming fundamentals, databases and how modern web apps are built."
+      }
+    },
+    "soft": {
+      "title": "Beyond the code",
+      "desc": "My business studies give me the skills a team needs besides clean code.",
+      "pm": "Project management",
+      "strategy": "Strategic planning",
+      "leadership": "Team leadership",
+      "communication": "Business communication",
+      "analysis": "Analytical thinking",
+      "time": "Time management"
     }
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "label": "Theme"
   }
 }

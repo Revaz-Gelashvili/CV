@@ -4,6 +4,8 @@ import { ParticleSphere } from "@/components/canvas/ParticleSphere";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { ArrowRight } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
+import { SplitText } from "@/components/ui/SplitText";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { DashboardPreview } from "./DashboardPreview";
 
 export function Hero() {
@@ -11,6 +13,7 @@ export function Hero() {
   const name = t("header.name");
   const accent = t("hero.accent");
   const first = name.replace(accent, "").trim();
+  const dashRef = useScrollProgress<HTMLDivElement>({ start: 1.05, end: 0.45 });
 
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
@@ -21,7 +24,7 @@ export function Hero() {
         {/* Point-cloud sphere behind the headline */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[min(115vw,46rem)] -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(circle,#000_45%,transparent_72%)] opacity-80"
+          className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[min(115vw,46rem)] -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(circle,#000_45%,transparent_80%)] opacity-80"
         >
           <ParticleSphere />
         </div>
@@ -30,17 +33,21 @@ export function Hero() {
           <p className="eyebrow !text-teal">{t("hero.eyebrow")}</p>
         </Reveal>
 
-        <Reveal delay={80} className="relative mt-6">
+        <Reveal delay={80} className="relative mt-6 overflow-visible">
           <p className="text-lg font-medium text-white/60 sm:text-xl">{t("hero.greeting")}</p>
           <h1
             id="hero-title"
-            className="mt-2 text-[clamp(2.9rem,1.5rem+6.4vw,6.5rem)] leading-[0.98] font-bold tracking-tight text-white"
+            aria-label={name}
+            className="mt-2 text-[clamp(2.9rem,1.5rem+6.4vw,6.5rem)] leading-[1.02] font-bold tracking-tight text-white"
           >
-            {first} <span className="text-gradient-accent">{accent}</span>
+            <SplitText text={first} delay={150} step={90} />{" "}
+            <span className="text-gradient-accent">
+              <SplitText text={accent} delay={300} step={90} />
+            </span>
           </h1>
         </Reveal>
 
-        <Reveal delay={160} className="relative mt-6 max-w-2xl">
+        <Reveal delay={380} className="relative mt-6 max-w-2xl">
           <h2 className="text-[clamp(1.2rem,0.95rem+1.1vw,1.75rem)] font-semibold text-white/90">
             {t("hero.title")}
           </h2>
@@ -48,7 +55,7 @@ export function Hero() {
         </Reveal>
 
         <Reveal
-          delay={240}
+          delay={500}
           className="relative mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row"
         >
           <a href="#projects" className="btn-pill btn-pill-primary">
@@ -76,9 +83,11 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-3 pb-20 sm:px-8 md:pb-28">
-        <Reveal delay={150}>
-          <DashboardPreview />
-        </Reveal>
+        <div ref={dashRef} className="dash-stage">
+          <Reveal delay={450} className="dash-tilt">
+            <DashboardPreview />
+          </Reveal>
+        </div>
       </div>
     </section>
   );

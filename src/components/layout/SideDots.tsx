@@ -8,6 +8,7 @@ const SECTIONS = [
   { id: "projects", label: "header.link2" },
   { id: "skills", label: "header.link1" },
   { id: "about", label: "header.link4" },
+  { id: "education", label: "education.eyebrow" },
   { id: "contact", label: "header.link3" },
 ] as const;
 const IDS = SECTIONS.map((s) => s.id);

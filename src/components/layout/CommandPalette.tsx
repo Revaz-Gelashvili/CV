@@ -14,7 +14,9 @@ import { LANGUAGE_LABELS, LANGUAGES } from "@/i18n/config";
 import { useLanguage } from "@/i18n/useLanguage";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import { cn } from "@/lib/cn";
-import { Globe, Hash, Search, Zap } from "@/components/ui/Icons";
+import { Globe, Hash, Moon, Search, Sun, Zap } from "@/components/ui/Icons";
+import { withWave } from "@/lib/wave";
+import { applyTheme, useTheme } from "@/theme/theme";
 import { PERF_MODES } from "@/lib/performance";
 import { usePerformance } from "@/perf/context";
 import { BrandIcon } from "@/components/ui/BrandIcon";
@@ -37,6 +39,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguage();
   const perf = usePerformance();
+  const theme = useTheme();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -63,7 +66,15 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         label: LANGUAGE_LABELS[lng],
         hint: lng === language ? "✓" : lng.toUpperCase(),
         icon: <Globe className="h-4 w-4" />,
-        run: () => setLanguage(lng),
+        run: () => withWave(() => setLanguage(lng)),
+      })),
+      ...(["dark", "light"] as const).map((th) => ({
+        id: `theme-${th}`,
+        group: t("theme.label"),
+        label: t(th === "light" ? "theme.toLight" : "theme.toDark"),
+        hint: th === theme ? "✓" : undefined,
+        icon: th === "light" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />,
+        run: () => withWave(() => applyTheme(th)),
       })),
       ...PERF_MODES.map((m) => ({
         id: `perf-${m}`,
@@ -82,7 +93,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         run: () => window.open(s.href, "_blank", "noopener,noreferrer"),
       })),
     ];
-  }, [t, language, setLanguage, perf]);
+  }, [t, language, setLanguage, perf, theme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -153,7 +164,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         aria-modal="true"
         aria-label={t("palette.open")}
         onKeyDown={onKeyDown}
-        className="glass relative w-full max-w-xl overflow-hidden rounded-2xl bg-[#0e0a1a]/95 shadow-[0_30px_80px_-20px_rgba(161,53,255,0.45)]"
+        className="glass palette-panel relative w-full max-w-xl overflow-hidden rounded-2xl shadow-[0_30px_80px_-20px_rgba(161,53,255,0.45)]"
       >
         <div className="flex items-center gap-3 border-b border-white/[0.08] px-4">
           <Search className="h-5 w-5 shrink-0 text-white/40" />
