@@ -1894,10 +1894,8 @@ html[data-perf="low"] {
   .hang {
     animation: none !important;
   }
-  .hero-beam,
-  .contact-beam {
-    filter: none;
-  }
+  // The beams keep their blur: static here, so it is painted once, and
+  // without it their hard edges and core line show.
   .proc-trace-flow,
   .hub-pulse,
   .proc-die::after {
