@@ -15,10 +15,16 @@ export function ProjectCard({ project }: { project: Project }) {
       className={cn(
         "spotlight glass group flex h-full flex-col overflow-hidden rounded-3xl p-3 transition-transform duration-500 sm:p-4",
         "hover:-translate-y-1",
-        featured && "lg:grid lg:grid-cols-[1.35fr_1fr] lg:gap-8 lg:p-5",
+        featured &&
+          "featured-card border-indigo/40 bg-gradient-to-br from-[#3b2fd6]/90 via-[#2a1f9e]/80 to-[#120d45]/90 sm:p-5",
       )}
     >
-      <div className="relative overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/[0.06]">
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/[0.06]",
+          featured && "lg:min-h-0 lg:flex-1",
+        )}
+      >
         <img
           src={project.image}
           alt=""
@@ -28,7 +34,7 @@ export function ProjectCard({ project }: { project: Project }) {
           height="620"
           className={cn(
             "aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]",
-            featured && "lg:aspect-auto lg:h-full",
+            featured && "lg:absolute lg:inset-0 lg:aspect-auto lg:h-full",
           )}
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
@@ -39,16 +45,11 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <div
-        className={cn(
-          "flex flex-1 flex-col px-2 pt-5 pb-2",
-          featured && "lg:justify-center lg:py-6",
-        )}
-      >
+      <div className={cn("flex flex-col px-2 pt-5 pb-2", !featured && "flex-1")}>
         <h3
           className={cn(
             "font-bold text-white",
-            featured ? "text-2xl sm:text-3xl lg:text-4xl" : "text-xl sm:text-2xl",
+            featured ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl",
           )}
         >
           {/* Stretched link: the whole card opens the live site. */}
@@ -63,7 +64,8 @@ export function ProjectCard({ project }: { project: Project }) {
         </h3>
         <p
           className={cn(
-            "mt-3 text-neutral-400",
+            "mt-3",
+            featured ? "text-white/75" : "text-neutral-400",
             featured ? "text-base sm:text-lg" : "text-sm sm:text-base",
           )}
         >

@@ -22,7 +22,10 @@
       "technologies": "technologies",
       "languages": "site languages"
     },
-    "scroll": "Scroll"
+    "scroll": "Scroll",
+    "eyebrow": "Front-End Developer · React · TypeScript",
+    "accent": "Gelashvili",
+    "cta": "Write to me"
   },
   "projects": {
     "title": "My Projects",
@@ -70,7 +73,8 @@
   },
   "contact": {
     "title": "Let's build something together",
-    "description": "Have an idea or an offer? Write to me on any platform — I will get back to you."
+    "description": "Have an idea or an offer? Write to me on any platform — I will get back to you.",
+    "cta": "Write on Telegram"
   },
   "footer": {
     "built": "Built with React, TypeScript & Tailwind CSS",
@@ -97,5 +101,37 @@
     "medium": "Balanced",
     "low": "Lite",
     "label": "Effects"
+  },
+  "dashboard": {
+    "welcome": "Welcome to my portfolio",
+    "overview": "Overview",
+    "projectsLive": "live projects",
+    "withCode": "open-source",
+    "technologies": "technologies",
+    "levels": "Skill levels",
+    "featured": "Featured",
+    "summary": "Summary",
+    "visit": "Visit site",
+    "now": "Now building"
+  },
+  "stack": {
+    "title": "What I bring to a team",
+    "subtitle": "From layout to production: clean code, thoughtful UI and fast pages on every device.",
+    "frontend": {
+      "title": "Front-End",
+      "desc": "React and TypeScript apps with clean, typed components"
+    },
+    "uiux": {
+      "title": "UI / UX",
+      "desc": "Interfaces designed around the user, not the framework"
+    },
+    "responsive": {
+      "title": "Responsive",
+      "desc": "Layouts that work from a 320 px phone to a 4K screen"
+    },
+    "performance": {
+      "title": "Performance",
+      "desc": "Light assets and effects that adapt to the device"
+    }
   }
 }

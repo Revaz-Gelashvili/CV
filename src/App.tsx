@@ -1,7 +1,8 @@
 import { useCallback, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Background } from "@/components/layout/Background";
+import { Starfield } from "@/components/canvas/Starfield";
+import { SideDots } from "@/components/layout/SideDots";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -31,7 +32,7 @@ export default function App() {
       >
         {t("header.skip")}
       </a>
-      <Background />
+      <Starfield />
       <ScrollProgress />
       <Header menuOpen={menuOpen} onMenuToggle={toggleMenu} onOpenPalette={openPalette} />
       <MobileMenu open={menuOpen} onClose={closeMenu} onOpenPalette={openPalette} />
@@ -42,6 +43,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <SideDots />
       <CommandPalette open={paletteOpen} onClose={closePalette} />
     </>
   );

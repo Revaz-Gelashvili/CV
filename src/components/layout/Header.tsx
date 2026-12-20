@@ -22,18 +22,16 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
   const scrolled = useScrolled();
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-[background-color,box-shadow,border-color] duration-300",
-        "border-b backdrop-blur-xl backdrop-saturate-150",
-        scrolled
-          ? "border-white/[0.06] bg-ink/80 shadow-[0_12px_32px_-12px_rgba(82,0,66,0.45)]"
-          : "border-transparent bg-ink/40",
-      )}
-    >
+    <header className="sticky top-0 z-50 w-full px-3 pt-3 sm:px-5">
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 md:h-[4.5rem]"
+        className={cn(
+          "mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 rounded-2xl border px-3 sm:px-4 md:h-16",
+          "backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow,border-color] duration-300",
+          scrolled
+            ? "border-white/10 bg-[#0b0b12]/85 shadow-[0_18px_40px_-18px_rgba(99,102,241,0.55)]"
+            : "border-white/[0.07] bg-white/[0.03]",
+        )}
       >
         <a href="#top" className="group flex min-w-0 items-center gap-3">
           <img
@@ -41,7 +39,7 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
             alt=""
             width="44"
             height="44"
-            className="h-10 w-10 shrink-0 rounded-full ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105 md:h-11 md:w-11"
+            className="h-9 w-9 shrink-0 rounded-full ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105 md:h-10 md:w-10"
           />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="truncate font-semibold text-lavender">{t("header.name")}</span>
@@ -51,7 +49,7 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-1 md:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => {
             const isActive = active === link.id;
             return (
@@ -60,7 +58,7 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
                   href={`#${link.id}`}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "block rounded-xl px-3.5 py-2 text-sm font-medium transition-colors lg:px-4",
+                    "block rounded-full px-3.5 py-2 text-sm font-medium transition-colors lg:px-4",
                     isActive ? "bg-white/[0.08] text-lavender" : "text-white/70 hover:text-white",
                   )}
                 >
@@ -85,6 +83,12 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
           <div className="hidden sm:block">
             <LanguageSwitcher />
           </div>
+          <a
+            href="#contact"
+            className="hidden h-10 items-center rounded-xl bg-white px-4 text-sm font-semibold text-[#0b0b14] transition-transform hover:-translate-y-0.5 xl:inline-flex"
+          >
+            {t("header.link3")}
+          </a>
           <button
             type="button"
             onClick={onMenuToggle}

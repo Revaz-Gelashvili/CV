@@ -36,3 +36,13 @@ Object.defineProperty(window, "matchMedia", {
 });
 
 Element.prototype.scrollIntoView = vi.fn();
+
+class MockResizeObserver {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+}
+vi.stubGlobal("ResizeObserver", MockResizeObserver);
+
+// jsdom has no canvas; components bail out when getContext returns null.
+HTMLCanvasElement.prototype.getContext = vi.fn(() => null) as never;

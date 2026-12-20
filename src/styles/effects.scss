@@ -1,77 +1,6 @@
 @use "./tokens" as *;
 @use "./fonts";
 
-// ---------- Ambient background ----------
-.bg-scene {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  background: radial-gradient(70% 55% at 50% 0%, $deep 0%, $ink 70%);
-
-  // Faint engineering grid, faded toward the edges.
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(214, 203, 244, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(214, 203, 244, 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%);
-  }
-
-  .blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.35;
-    will-change: transform;
-  }
-
-  .blob-1 {
-    width: 42rem;
-    height: 42rem;
-    top: -12rem;
-    left: -10rem;
-    background: radial-gradient(circle, $violet 0%, transparent 65%);
-    animation: drift-1 26s ease-in-out infinite alternate;
-  }
-
-  .blob-2 {
-    width: 36rem;
-    height: 36rem;
-    top: 35%;
-    right: -12rem;
-    background: radial-gradient(circle, $magenta 0%, transparent 65%);
-    opacity: 0.2;
-    animation: drift-2 32s ease-in-out infinite alternate;
-  }
-
-  .blob-3 {
-    width: 30rem;
-    height: 30rem;
-    bottom: -10rem;
-    left: 20%;
-    background: radial-gradient(circle, #3b1cff 0%, transparent 65%);
-    opacity: 0.22;
-    animation: drift-1 38s ease-in-out infinite alternate-reverse;
-  }
-}
-
-@keyframes drift-1 {
-  to {
-    transform: translate(12vw, 10vh) scale(1.15);
-  }
-}
-
-@keyframes drift-2 {
-  to {
-    transform: translate(-14vw, -8vh) scale(0.9);
-  }
-}
-
 // ---------- Typography helpers ----------
 .text-gradient {
   background: linear-gradient(100deg, #fff 0%, $lavender 35%, $violet 100%);
@@ -224,26 +153,6 @@
     opacity: 1;
     transform: none;
   }
-  .bg-scene .blob {
-    animation: none;
-  }
-}
-
-// ---------- Hero portrait ----------
-.portrait {
-  position: relative;
-
-  // Rotating conic halo behind the cut-out photo.
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 8% 4% 4%;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, $violet, $magenta, $lavender, #3b1cff, $violet);
-    filter: blur(60px);
-    opacity: 0.45;
-    animation: spin 14s linear infinite;
-  }
 }
 
 // ---------- Marquee ----------
@@ -297,30 +206,6 @@
   &.is-visible .code-line {
     opacity: 1;
     transform: none;
-  }
-}
-
-// ---------- Skill bar ----------
-.skill-bar {
-  height: 6px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.06);
-  overflow: hidden;
-
-  > span {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, $lavender, $violet);
-    box-shadow: 0 0 14px rgba(161, 53, 255, 0.6);
-    transform-origin: left;
-    transform: scaleX(0);
-    transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--delay, 0ms);
-  }
-
-  &.is-visible > span {
-    transform: scaleX(var(--level));
   }
 }
 
@@ -378,10 +263,396 @@ a.brand-tile:focus-visible,
   border-color: color-mix(in srgb, var(--brand, #{$lavender}) 45%, transparent);
 }
 
+// ---------- Accent gradient text (lavender → indigo → teal) ----------
+.text-gradient-accent {
+  background: linear-gradient(95deg, #c7c2ff 0%, #8b8cff 45%, #6366f1 70%, #2de2c3 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// ---------- Hero light beam ----------
+.hero-beam {
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 70%;
+  height: 120%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(129, 140, 248, 0.22) 46%,
+    rgba(199, 210, 254, 0.5) 49%,
+    rgba(129, 140, 248, 0.18) 52%,
+    transparent 60%
+  );
+  filter: blur(18px);
+  transform-origin: top left;
+  animation: beam-sway 12s ease-in-out infinite alternate;
+
+  &::after {
+    // Bright core
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 48.4%,
+      rgba(255, 255, 255, 0.55) 49%,
+      transparent 49.6%
+    );
+    filter: blur(2px);
+  }
+}
+
+@keyframes beam-sway {
+  to {
+    transform: rotate(-3deg) translateX(3%);
+    opacity: 0.8;
+  }
+}
+
+// ---------- Pill buttons ----------
+.btn-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.1rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+
+  svg {
+    width: 1.1em;
+    height: 1.1em;
+    transition: transform 0.25s ease;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.btn-pill-lg {
+  min-height: 3.6rem;
+  padding: 0 2.2rem;
+  font-size: 1.1rem;
+}
+
+.btn-pill-primary {
+  color: #fff;
+  background: linear-gradient(180deg, #7c7fff 0%, #5b5cf6 55%, #4f46e5 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -6px 14px rgba(30, 27, 120, 0.45),
+    0 0 0 1px rgba(165, 180, 252, 0.35),
+    0 10px 40px -6px rgba(99, 102, 241, 0.75);
+
+  // Sparkle glow at the bottom edge.
+  &::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #e0e7ff, transparent);
+    filter: blur(0.5px);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -6px 14px rgba(30, 27, 120, 0.45),
+        0 0 0 1px rgba(165, 180, 252, 0.6),
+        0 14px 50px -4px rgba(99, 102, 241, 0.95);
+
+      svg {
+        transform: translateX(3px);
+      }
+    }
+  }
+}
+
+.btn-pill-ghost {
+  color: #fff;
+  background: rgba(15, 15, 28, 0.6);
+  border: 1px solid rgba(165, 180, 252, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: rgba(165, 180, 252, 0.7);
+      box-shadow: 0 0 30px -6px rgba(99, 102, 241, 0.6);
+    }
+  }
+}
+
+// ---------- Scroll cue ----------
+.scroll-cue {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  animation: cue 1.8s ease-in-out infinite;
+}
+
+@keyframes cue {
+  50% {
+    transform: translateY(4px) rotate(45deg);
+  }
+}
+
+// ---------- Dashboard preview ----------
+.dashboard {
+  // Gradient hairline border, brighter on top where the beam "hits".
+  background: linear-gradient(
+    180deg,
+    rgba(199, 210, 254, 0.55),
+    rgba(99, 102, 241, 0.18) 30%,
+    rgba(255, 255, 255, 0.04)
+  );
+  box-shadow:
+    0 -20px 80px -30px rgba(129, 140, 248, 0.6),
+    0 40px 100px -30px rgba(0, 0, 0, 0.9);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 8%;
+    width: 40%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e0e7ff, transparent);
+    filter: blur(1px);
+  }
+}
+
+.skill-chart {
+  .chart-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .chart-area {
+    opacity: 0;
+    transition: opacity 1s ease 0.6s;
+  }
+  &.is-visible {
+    .chart-line {
+      stroke-dashoffset: 0;
+    }
+    .chart-area {
+      opacity: 1;
+    }
+  }
+}
+
+// ---------- Stack hub ----------
+.hub-card {
+  background: linear-gradient(180deg, rgba(30, 27, 75, 0.55), rgba(12, 12, 22, 0.85));
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 30px -12px rgba(0, 0, 0, 0.8);
+
+  // Circuit "bar" joining left and right cards.
+  @media (min-width: 640px) {
+    &:nth-child(odd)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -2rem;
+      width: 2rem;
+      height: 10px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.35), rgba(30, 27, 75, 0.6));
+      border-top: 1px solid rgba(129, 140, 248, 0.35);
+      border-bottom: 1px solid rgba(129, 140, 248, 0.2);
+    }
+  }
+}
+
+.hub-chip {
+  background: linear-gradient(145deg, #a5b4fc 0%, #6366f1 40%, #4338ca 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -10px 24px rgba(30, 27, 120, 0.6),
+    0 0 0 6px rgba(99, 102, 241, 0.18),
+    0 0 0 7px rgba(165, 180, 252, 0.35),
+    0 0 80px 10px rgba(99, 102, 241, 0.55);
+  animation: chip-glow 3.2s ease-in-out infinite;
+}
+
+@keyframes chip-glow {
+  50% {
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -10px 24px rgba(30, 27, 120, 0.6),
+      0 0 0 6px rgba(99, 102, 241, 0.22),
+      0 0 0 7px rgba(165, 180, 252, 0.5),
+      0 0 110px 18px rgba(99, 102, 241, 0.7);
+  }
+}
+
+.circuit-trace {
+  stroke-dasharray: 6 140;
+  animation: trace-flow 3s linear infinite;
+  opacity: 0.85;
+}
+
+@keyframes trace-flow {
+  from {
+    stroke-dashoffset: 146;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hub-pulse {
+  stroke-dasharray: 0.12 0.88;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 4px #a5b4fc);
+  animation: hub-pulse 2.4s linear infinite;
+}
+
+@keyframes hub-pulse {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+// Static circuit outline under the moving dashes.
+.circuit-trace {
+  stroke-linecap: round;
+}
+
+// ---------- Skills 3D plane ----------
+.skills-stage {
+  perspective: 1400px;
+}
+
+.skills-plane {
+  transform-style: preserve-3d;
+  transform: rotateX(28deg) rotateZ(-7deg) scale(0.92);
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skills-stage.is-visible .skills-plane {
+  transform: rotateX(10deg) rotateZ(-2deg) scale(1);
+}
+
+.skill-tile {
+  position: relative;
+  background: linear-gradient(180deg, rgba(28, 26, 58, 0.9), rgba(12, 12, 22, 0.92));
+  border: 1px solid rgba(129, 140, 248, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 40px -18px rgba(0, 0, 0, 0.9);
+  transform: translateZ(0);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateZ(40px) translateY(-6px);
+      border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 24px 50px -16px color-mix(in srgb, var(--brand) 45%, transparent);
+    }
+  }
+}
+
+.skill-icon {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--brand) 85%, #fff 15%),
+    color-mix(in srgb, var(--brand) 70%, #1e1b4b 30%)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.25),
+    0 8px 24px -6px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+
+.skill-meter {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+
+  > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #8b8cff, color-mix(in srgb, var(--brand) 80%, #fff 20%));
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(200ms + var(--i) * 70ms);
+  }
+}
+
+.skills-stage.is-visible .skill-meter > span {
+  transform: scaleX(var(--level));
+}
+
+// ---------- Contact spotlight beam ----------
+.contact-beam {
+  position: absolute;
+  left: 50%;
+  bottom: -2rem;
+  width: min(46rem, 120vw);
+  height: 32rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(18% 30% at 50% 100%, rgba(224, 231, 255, 0.85), transparent 70%),
+    radial-gradient(40% 75% at 50% 100%, rgba(129, 140, 248, 0.5), transparent 75%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  filter: blur(14px);
+  opacity: 0.9;
+  animation: beam-breathe 5s ease-in-out infinite;
+
+  &::after {
+    // Floor glow
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 0;
+    height: 5rem;
+    background: radial-gradient(50% 100% at 50% 100%, rgba(165, 180, 252, 0.8), transparent);
+  }
+}
+
+@keyframes beam-breathe {
+  50% {
+    opacity: 0.7;
+  }
+}
+
 // ---------- Adaptive performance ----------
 // <html data-perf="high|medium|low"> is set by PerformanceProvider (see lib/performance.ts).
 
-// Paused: tab hidden, or a looping element scrolled out of view.
 html[data-paused] *,
 html[data-paused] *::before,
 html[data-paused] *::after,
@@ -391,22 +662,22 @@ html[data-paused] *::after,
   animation-play-state: paused !important;
 }
 
-// Composited layers for the elements that animate continuously.
-.portrait::before,
 .marquee-track,
-.animate-float {
+.hero-beam {
   will-change: transform;
 }
 
 html[data-perf="medium"] {
-  // Background glows stay put; everything else is unchanged.
-  .bg-scene .blob {
+  .hero-beam,
+  .contact-beam {
     animation: none;
+  }
+  .circuit-trace {
+    animation-duration: 5s;
   }
 }
 
 html[data-perf="low"] {
-  // Blur and backdrop-filter are the most expensive effects on weak GPUs.
   *,
   *::before,
   *::after {
@@ -414,64 +685,63 @@ html[data-perf="low"] {
     -webkit-backdrop-filter: none !important;
   }
 
-  header {
-    background-color: rgba(10, 10, 10, 0.94) !important;
+  header nav {
+    background-color: rgba(11, 11, 18, 0.95) !important;
   }
 
   .glass {
-    background: rgba(22, 18, 36, 0.92);
+    background: rgba(20, 18, 34, 0.94);
   }
 
-  .bg-scene {
-    .blob {
-      animation: none;
-      filter: none;
-      opacity: 0.18;
-    }
-    .blob-2,
-    .blob-3 {
-      display: none;
-    }
-  }
-
-  // No looping decorative motion.
-  .portrait::before {
-    animation: none;
-    filter: blur(32px);
-    opacity: 0.3;
-  }
-  .animate-float,
+  .hero-beam,
+  .contact-beam,
+  .hub-chip,
+  .scroll-cue,
   .animate-pulse-dot {
     animation: none !important;
+  }
+  .hero-beam,
+  .contact-beam {
+    filter: none;
+  }
+  .circuit-trace {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.45;
+  }
+  .hub-pulse {
+    display: none;
   }
   .marquee-track {
     animation-duration: 80s;
   }
 
-  // Spotlight hover effects off.
+  // Flat skills grid, no 3D transforms.
+  .skills-stage {
+    perspective: none;
+  }
+  .skills-plane,
+  .skills-stage.is-visible .skills-plane {
+    transform: none;
+    transition: none;
+  }
+
   .spotlight::before,
   .spotlight::after {
     display: none;
   }
 
-  // Reveals become short fades; bars and code appear without long staggers.
   .reveal {
     transform: none;
     transition: opacity 0.35s ease;
     transition-delay: 0ms;
   }
-  .skill-bar > span {
+  .skill-meter > span,
+  .skill-chart .chart-line {
     transition-duration: 0.5s;
     transition-delay: 0ms;
   }
   .code-window .code-line {
     transition-delay: 0ms;
-  }
-
-  // Large blurred decorative glows.
-  .blur-2xl,
-  .blur-\[100px\] {
-    filter: none !important;
-    opacity: 0.35;
   }
 }

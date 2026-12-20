@@ -5,6 +5,8 @@
   --color-violet: #a135ff;
   --color-magenta: #e500b6;
   --color-cyan: #00bcff;
+  --color-indigo: #6366f1;
+  --color-teal: #2de2c3;
   --color-ink: #0a0a0a;
   --color-deep: #0a0024;
   --color-plum: #15003b;
@@ -68,7 +70,8 @@
     min-height: 100vh;
     line-height: 1.6;
     color: #fff;
-    background-color: var(--color-ink);
+    /* Transparent so the fixed star field (z-index -10) shows through. */
+    background-color: transparent;
     font-family: var(--font-sans);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
