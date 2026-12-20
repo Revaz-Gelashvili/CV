@@ -249,5 +249,19 @@
     "toLight": "Switch to light theme",
     "toDark": "Switch to dark theme",
     "label": "Theme"
+  },
+  "share": {
+    "button": "Share this CV",
+    "title": "Share my CV",
+    "subtitle": "Send the link to a recruiter, a colleague or a friend.",
+    "text": "Revaz Gelashvili — Front-End Developer (React, TypeScript). CV:",
+    "subject": "Revaz Gelashvili — Front-End Developer CV",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "copyLabel": "Copy link",
+    "more": "More",
+    "email": "Email",
+    "qr": "Scan to open on your phone",
+    "close": "Close"
   }
 }

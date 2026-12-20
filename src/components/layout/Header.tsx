@@ -9,6 +9,7 @@ import { Command, MenuIcon } from "@/components/ui/Icons";
 import { Monogram } from "@/components/ui/Monogram";
 import { EffectsMenu } from "@/components/ui/EffectsControl";
 import { markSeen, readSeen } from "@/lib/effectsSeen";
+import { ShareMenu } from "@/components/ui/ShareMenu";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface HeaderProps {
@@ -92,12 +93,7 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
           <div className="hidden sm:block">
             <LanguageSwitcher />
           </div>
-          <a
-            href="#contact"
-            className="hidden h-10 items-center rounded-xl bg-white px-4 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 xl:inline-flex"
-          >
-            {t("header.link3")}
-          </a>
+          <ShareMenu />
           <button
             type="button"
             onClick={onMenuToggle}
