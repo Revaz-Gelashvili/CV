@@ -1,91 +1,67 @@
-import React, { useEffect, useState } from "react";
-
+import { useEffect, useState } from "react";
 import "./About.scss";
 import { useTranslation } from "react-i18next";
 import AboutBG from "../../assets/Images/about-bg.jpg";
-import AbmeGitHub from "../../assets/svg/abme-github.svg";
-import AbmeLinkedIn from "../../assets/svg/abme-linkedin.svg";
-import AbmeTelegram from "../../assets/svg/abme-telegram.svg";
-import AbMeFacebook from "../../assets/svg/abme-facebook.svg";
-import Fiverr from "../../assets/svg/fiverr.svg";
+import { socials } from "../../data/navigation";
+import useReveal from "../../hooks/useReveal";
+
+const localeMap = { en: "en-US", ru: "ru-RU", ka: "ka-GE" };
 
 export default function About() {
-  const { t } = useTranslation();
-  const [time, setTime] = useState(new Date());
+  const { t, i18n } = useTranslation();
+  const [time, setTime] = useState(() => new Date());
+  const [ref, visible] = useReveal();
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setTime(new Date());
-    }, 1000);
-
+    const interval = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(interval);
   }, []);
+
   return (
-    <section
-      className="min-h-screen about flex justify-center items-center py-30 "
-      id="about"
-    >
-      <div className="flex gap-10 w-full flex-col-reverse justify-center items-center lg:flex-row px-10">
-        <div
-          className="bg-profile flex justify-center relative w-full sm:w-[25rem] h-[40rem] sm:h-[40rem] rounded-[20px]"
-          style={{
-            backgroundImage: `url(${AboutBG})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        >
-          <div className="flex gap-5 absolute bottom-7 sm:bottom-10  p-2">
-            <a
-              href="http://www.fiverr.com/s/1qBGZo9"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src={Fiverr} alt="Fiverr" />
-            </a>
-            <a
-              href="https://github.com/Revaz-Gelashvili"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src={AbmeGitHub} alt="GitHub" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/revaz-gelashvili-676667388/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src={AbmeLinkedIn} alt="LinkedIn" />
-            </a>
-            <a
-              href="https://t.me/re_gel"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src={AbmeTelegram} alt="Telegram" />
-            </a>
-            <a
-              href="https://www.facebook.com/revaz.gelashvili.2025"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src={AbMeFacebook} alt="Facebook" />
-            </a>
+    <section className="about py-20 md:py-28" id="about">
+      <div
+        ref={ref}
+        className={`container-cv reveal grid items-center justify-items-center gap-12 lg:grid-cols-2 lg:gap-16 ${
+          visible ? "is-visible" : ""
+        }`}
+      >
+        <div className="order-2 w-full max-w-md lg:order-1 lg:justify-self-end">
+          <div className="bg-profile relative aspect-[3/4] w-full overflow-hidden rounded-[20px]">
+            <img
+              src={AboutBG}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
+            <ul className="absolute inset-x-0 bottom-5 flex justify-center gap-2 px-3 sm:bottom-8 sm:gap-4">
+              {socials.map((s) => (
+                <li key={s.name}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.name}
+                    className="social-link"
+                  >
+                    <img src={s.icon} alt="" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="abme-text md:w-xl p-10 flex flex-col items-center justify-center text-center">
-          <h1
-            style={{ color: "#d6cbf4", fontSize: "3rem" }}
-            className="font-sans font-medium"
-          >
+        <div className="abme-text order-1 flex max-w-xl flex-col items-center text-center lg:order-2 lg:items-start lg:text-left">
+          <h2 className="section-title section-title-accent font-medium">
             {t("about.title")}
-          </h1>
-          <p className="description text-white mt-10 leading-10">
-            {t("about.description")}
-          </p>
-          <div className="time rounded-lg">
-            <p>{time.toLocaleTimeString()}</p>
+          </h2>
+          <p className="description mt-8 text-white">{t("about.description")}</p>
+          <div className="time mt-8 rounded-lg">
+            <time dateTime={time.toISOString()}>
+              {time.toLocaleTimeString(localeMap[i18n.language] || undefined)}
+            </time>
           </div>
         </div>
       </div>

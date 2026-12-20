@@ -4,10 +4,21 @@ import i18n from "./i18n";
 const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(i18n.language || "ka");
+  const [language, setLanguage] = useState(() => {
+    try {
+      return localStorage.getItem("cv-language") || i18n.language || "en";
+    } catch {
+      return i18n.language || "en";
+    }
+  });
 
   useEffect(() => {
     i18n.changeLanguage(language);
+    try {
+      localStorage.setItem("cv-language", language);
+    } catch {
+      /* storage unavailable */
+    }
   }, [language]);
 
   const changeLanguage = (lng) => {

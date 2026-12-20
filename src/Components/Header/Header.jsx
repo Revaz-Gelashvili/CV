@@ -1,45 +1,77 @@
 import "./Header.scss";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import LanguageBtn from "../../Language/Language.jsx";
-import { Link } from "react-router-dom";
 import Avatar from "../../assets/Images/avatar.png";
-import Menu from "../../assets/svg/menu.svg";
+import MenuIcon from "../../assets/svg/menu.svg";
+import { navLinks } from "../../data/navigation";
+import useActiveSection from "../../hooks/useActiveSection";
 
-export default function Header({ toggleSideBar }) {
+export default function Header({ toggleSideBar, isOpen }) {
   const { t } = useTranslation();
-  return (
-    <header className="w-full flex justify-center items-center bg-neutral-950 text-white sticky top-0 z-50 h-25">
-      <nav className="w-full max-w-screen-2xl h-25 flex items-center justify-between px-10">
-        <div className="flex items-center gap-3 font-medium">
-          <img className="w-[50px] h-[50px]" src={Avatar} alt="avatar" />
-          <p className="myName text-xl lg:text-2xl">{t("header.name")}</p>
-        </div>
+  const active = useActiveSection(navLinks.map((l) => l.id));
+  const [scrolled, setScrolled] = useState(false);
 
-        <ul className="lg:text-2xl hidden md:flex gap-15">
-          <a href="#skills">
-            <li>{t("header.link1")}</li>
-          </a>
-          <a href="#projects">
-            <li>{t("header.link2")}</li>
-          </a>
-          <a href="#about">
-            <li>{t("header.link3")}</li>
-          </a>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`site-header sticky top-0 z-50 w-full text-white ${
+        scrolled ? "is-scrolled" : ""
+      }`}
+    >
+      <nav className="container-cv flex h-16 items-center justify-between gap-4 md:h-20">
+        <a
+          href="#hero"
+          className="flex min-w-0 items-center gap-3 font-medium"
+          aria-label={t("header.name")}
+        >
+          <img
+            className="h-10 w-10 shrink-0 rounded-full md:h-12 md:w-12"
+            src={Avatar}
+            alt=""
+            width="50"
+            height="50"
+          />
+          <span className="myName truncate text-base sm:text-lg lg:text-xl">
+            {t("header.name")}
+          </span>
+        </a>
+
+        <ul className="hidden items-center gap-2 md:flex lg:gap-6">
+          {navLinks.map((link) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                className={`nav-link ${active === link.id ? "is-active" : ""}`}
+                aria-current={active === link.id ? "true" : undefined}
+              >
+                {t(link.label)}
+              </a>
+            </li>
+          ))}
         </ul>
 
-        <div className="flex gap-5 items-center">
-          <div>
-            <p className="myName hidden lg:block text-xl lg:text-2xl font-medium">
-              {t("header.position")}
-            </p>
-          </div>
+        <div className="flex shrink-0 items-center gap-3">
+          <p className="myName hidden text-lg font-medium xl:block">
+            {t("header.position")}
+          </p>
           <LanguageBtn />
-          <img
+          <button
+            type="button"
             onClick={toggleSideBar}
-            className="w-10 md:hidden"
-            src={Menu}
-            alt="menu"
-          />
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl md:hidden"
+            aria-label="Menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+          >
+            <img className="h-8 w-8" src={MenuIcon} alt="" />
+          </button>
         </div>
       </nav>
     </header>

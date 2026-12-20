@@ -1,46 +1,38 @@
-export default function GradientBar({
-  value,
-  alt,
-  url,
-  width,
-  height,
-  className,
-  fillStyle,
-}) {
-  const imgStyles = {
-    width: `${width}px`,
-    height: `${height}px`,
-  };
-
+export default function GradientBar({ value, alt, url, mirrored, animate }) {
   return (
     <div
-      className={`flex items-center gap-10 lg:w-sm xl:w-md 2xl:w-lg ${className}`}
+      className={`skill-row flex items-center gap-4 sm:gap-5 ${
+        mirrored ? "lg:flex-row-reverse" : ""
+      }`}
     >
-      <img src={url} alt={alt} style={imgStyles} />
-      <div className="bar-container hidden lg:block" style={styles.bar}>
+      <img
+        src={url}
+        alt=""
+        className="skill-icon h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14 lg:h-16 lg:w-16"
+      />
+      <div className="min-w-0 flex-1">
         <div
-          style={{
-            ...styles.fill,
-            ...fillStyle,
-            width: `${value}%`,
-          }}
-        />
+          className={`mb-2 flex items-baseline justify-between text-sm font-medium sm:text-base ${
+            mirrored ? "lg:flex-row-reverse" : ""
+          }`}
+        >
+          <span className="text-white">{alt}</span>
+          <span className="text-neutral-400 tabular-nums">{value}%</span>
+        </div>
+        <div
+          className="bar-container"
+          role="progressbar"
+          aria-label={alt}
+          aria-valuenow={value}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <div
+            className={`bar-fill ${mirrored ? "lg:ml-auto is-mirrored" : ""}`}
+            style={{ width: animate ? `${value}%` : "0%" }}
+          />
+        </div>
       </div>
     </div>
   );
 }
-
-const styles = {
-  bar: {
-    width: "100%",
-    height: "20px",
-    background: "#1a1a1a",
-    borderRadius: "10px",
-    overflow: "hidden",
-  },
-  fill: {
-    height: "100%",
-    background: "linear-gradient(90deg, #D6CBF4, white)",
-    transition: "width 0.3s linear",
-  },
-};

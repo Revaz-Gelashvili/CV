@@ -1,28 +1,24 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100;300&family=Roboto:wght@100;300&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
-
 @font-face {
   font-family: "BPG Nino Mtavruli";
-  src: url("../../src/fonts/bpg_nino_mtavruli_normal.ttf") format("truetype");
+  src: url("../Fonts/bpg_nino_mtavruli_normal.ttf") format("truetype");
+  font-display: swap;
 }
+
 @font-face {
   font-family: "Georgian Font V2";
-  src: url("../assets/fonts/LGVBebasNeue-Regular-73130894047.ttf")
-    format("truetype");
+  src: url("../Fonts/LGVBebasNeue-Regular-73130894047.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
-
+  font-display: swap;
   unicode-range: U+10A0-10FF;
 }
 
 @font-face {
   font-family: "BPG Arial 2009";
-  src: url("../assets/fonts/bpg_arial_2009.ttf") format("truetype");
+  src: url("../Fonts/bpg_arial_2009.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
-}
-
-body.ka {
-  font-family: "Georgian Font V2", "Plus Jakarta Sans", sans-serif;
+  font-display: swap;
 }
 
 body.en {

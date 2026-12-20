@@ -1,10 +1,78 @@
-header {
-  -webkit-box-shadow: 4px 13px 22px 0px rgba(82, 0, 66, 0.2);
-  -moz-box-shadow: 4px 13px 22px 0px rgba(82, 0, 66, 0.2);
-  box-shadow: 4px 13px 22px 0px rgba(82, 0, 66, 0.2);
-  nav {
-    .myName {
-      color: #d6cbf4;
+@use "../../styles/variables" as *;
+
+.site-header {
+  background-color: rgba(10, 10, 10, 0.72);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  transition:
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+
+  &.is-scrolled {
+    background-color: rgba(10, 10, 10, 0.9);
+    box-shadow: 4px 13px 22px 0 rgba(82, 0, 66, 0.2);
+  }
+
+  .myName {
+    color: $lavender;
+  }
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.6rem 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.25s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.3rem;
+    height: 2px;
+    border-radius: 2px;
+    background: $gradient-accent;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover,
+  &.is-active {
+    color: $lavender;
+  }
+
+  &:hover::after,
+  &.is-active::after {
+    transform: scaleX(1);
+  }
+}
+
+.mobile-menu {
+  background: radial-gradient(120% 60% at 0% 0%, $deep 0%, $ink 70%);
+  box-shadow: 0 0 36px 1px rgba(229, 0, 182, 0.2);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+
+  .mobile-link {
+    display: block;
+    padding: 0.9rem 0.25rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition:
+      color 0.25s ease,
+      padding-left 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $lavender;
+      padding-left: 0.6rem;
     }
   }
 }

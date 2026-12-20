@@ -5,33 +5,36 @@ import Profile from "../../assets/Images/profile-hero.png";
 export default function Hero() {
   const { t } = useTranslation();
   return (
-    <div className="hero flex justify-center" id="hero">
-      <div className="content w-lg md:w-screen md:px-20 lg:px-48  h-auto flex flex-col gap-30 md:flex-row lg:justify-between items-center mt-20">
-        <div className="left-div h-[500px] md:h-[600px] w-full text-center md:text-left text-white flex flex-col justify-between items-center md:items-baseline">
-          <h1 className="text-6xl md:text-7xl font-semibold">
+    <section className="hero" id="hero">
+      <div className="container-cv grid items-center gap-12 py-12 md:grid-cols-[1.1fr_0.9fr] md:gap-10 md:py-20 lg:gap-16">
+        <div className="hero-text flex flex-col items-center gap-6 text-center md:items-start md:gap-8 md:text-left">
+          <h1 className="hero-title font-semibold text-white">
             {t("hero.title")}
           </h1>
-          <p className="text-2xl font-medium text-neutral-400">
+          <p className="max-w-xl text-lg font-medium text-neutral-400 sm:text-xl lg:text-2xl">
             {t("hero.description")}
           </p>
           <a
             href="https://github.com/Revaz-Gelashvili"
             target="_blank"
             rel="noopener noreferrer"
+            className="btn-accent h-14 w-full max-w-sm px-8 text-xl sm:h-16 sm:w-auto sm:min-w-72 sm:text-2xl lg:h-20 lg:text-3xl"
           >
-            <button className="w-sm sm:m-0 md:w-96 h-24 font-bold text-3xl md:text-4xl text-black rounded-2xl">
-              {t("hero.button")}
-            </button>
+            {t("hero.button")}
           </a>
         </div>
-        <div className="right-div">
+
+        <div className="hero-image flex justify-center md:justify-end">
           <img
-            className="w-lg md:w-lg lg:w-2xl"
+            className="w-full max-w-[18rem] sm:max-w-sm lg:max-w-md xl:max-w-lg"
             src={Profile}
-            alt="Profile Picture"
+            alt={t("header.name")}
+            width="526"
+            height="715"
+            fetchPriority="high"
           />
         </div>
       </div>
-    </div>
+    </section>
   );
 }

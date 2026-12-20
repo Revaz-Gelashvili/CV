@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useCallback, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./Language/LanguageContext";
 import { ThemeProvider } from "./Theme/ThemeContext";
@@ -10,23 +10,23 @@ import Menu from "./Components/Header/Menu";
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleSideBar = () => {
-    setIsOpen(!isOpen);
-  };
+  const toggleSideBar = useCallback(() => setIsOpen((v) => !v), []);
+  const closeSideBar = useCallback(() => setIsOpen(false), []);
 
   return (
-    <>
-      <ThemeProvider>
-        <LanguageProvider>
-          <Header toggleSideBar={toggleSideBar} />
-          <Menu isOpen={isOpen} toggleSideBar={toggleSideBar} />
+    <ThemeProvider>
+      <LanguageProvider>
+        <Header toggleSideBar={toggleSideBar} isOpen={isOpen} />
+        <Menu isOpen={isOpen} onClose={closeSideBar} />
+        <main>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/additional" element={<Additional />} />
-            <Route path="*" element={<div>Page not found</div>} />
+            {/* Any other path (e.g. the GitHub Pages sub-path /CV/) shows the CV. */}
+            <Route path="*" element={<Home />} />
           </Routes>
-        </LanguageProvider>
-      </ThemeProvider>
-    </>
+        </main>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

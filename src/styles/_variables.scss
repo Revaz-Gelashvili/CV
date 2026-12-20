@@ -1,0 +1,12 @@
+$lavender: #d6cbf4;
+$violet: #a135ff;
+$ink: #0a0a0a;
+$deep: #0a0024;
+$plum: rgb(21, 0, 59);
+
+$gradient-accent: linear-gradient(90deg, $lavender 0%, $violet 100%);
+$gradient-radial: radial-gradient(50% 50% at 50% 50%, $deep 0%, $ink 100%);
+
+$glow-pink: 0 0 36px 1px rgba(229, 0, 182, 0.32);
+$glow-magenta: 0 0 44px 1px rgba(251, 0, 255, 0.24);
+$glow-cyan: 0 0 24px 1px rgba(0, 188, 255, 0.28);
