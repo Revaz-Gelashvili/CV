@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { navLinks } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/useActiveSection";
@@ -6,6 +7,8 @@ import { cn } from "@/lib/cn";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { Command, MenuIcon } from "@/components/ui/Icons";
 import { Monogram } from "@/components/ui/Monogram";
+import { EffectsMenu } from "@/components/ui/EffectsControl";
+import { markSeen, readSeen } from "@/lib/effectsSeen";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 interface HeaderProps {
@@ -21,6 +24,15 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
   const { t } = useTranslation();
   const active = useActiveSection(SECTION_IDS);
   const scrolled = useScrolled();
+  // Phones: a dot on the menu button until the menu (with the effects
+  // setting) has been opened once.
+  const [fxSeen, setFxSeen] = useState(readSeen);
+  useEffect(() => {
+    if (menuOpen && !fxSeen) {
+      markSeen();
+      setFxSeen(true);
+    }
+  }, [menuOpen, fxSeen]);
 
   return (
     <header className="sticky top-0 z-50 w-full px-3 pt-3 sm:px-5">
@@ -75,6 +87,7 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
             <Command className="h-4 w-4" />
             <kbd className="font-mono text-xs">{isMac ? "⌘K" : "Ctrl K"}</kbd>
           </button>
+          <EffectsMenu className="hidden md:block" />
           <ThemeToggle />
           <div className="hidden sm:block">
             <LanguageSwitcher />
@@ -91,9 +104,10 @@ export function Header({ menuOpen, onMenuToggle, onOpenPalette }: HeaderProps) {
             aria-label={t("header.menu")}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white md:hidden"
+            className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white md:hidden"
           >
             <MenuIcon className="h-6 w-6" />
+            {!fxSeen && <span aria-hidden="true" className="menu-new-dot" />}
           </button>
         </div>
       </nav>

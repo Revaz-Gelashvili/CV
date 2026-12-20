@@ -2058,6 +2058,124 @@ html[data-perf="low"] {
   mask-image: radial-gradient(ellipse at 85% 15%, #000, transparent 70%);
 }
 
+// ---------- Effects quality control ----------
+.quality-bar-on {
+  fill: currentColor;
+}
+.quality-bar-off {
+  fill: currentColor;
+  opacity: 0.22;
+}
+.quality-bars {
+  color: #a5b4fc;
+}
+
+.effects-button {
+  border-color: rgba(165, 180, 252, 0.28);
+  background:
+    linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(45, 226, 195, 0.08)) padding-box,
+    linear-gradient(135deg, rgba(165, 180, 252, 0.6), rgba(45, 226, 195, 0.35)) border-box;
+  border: 1px solid transparent;
+
+  &:hover,
+  &.is-open {
+    box-shadow: 0 0 24px -6px rgba(99, 102, 241, 0.7);
+  }
+
+  // Until opened once: a soft ring pulses around it so the setting is noticed.
+  &.is-new::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 0.95rem;
+    border: 2px solid rgba(165, 180, 252, 0.7);
+    animation: effects-ping 2s ease-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes effects-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.92);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+.effects-popover {
+  transform-origin: top right;
+  animation: popover-in 0.22s $ease-out;
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+.effects-option {
+  color: rgba(255, 255, 255, 0.7);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  &.is-checked {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(161, 53, 255, 0.18));
+    box-shadow: inset 0 0 0 1px rgba(165, 180, 252, 0.45);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-lavender);
+    outline-offset: 2px;
+  }
+}
+
+.effects-segments {
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.effects-panel {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(99, 102, 241, 0.3), transparent 60%) padding-box,
+    radial-gradient(90% 80% at 100% 100%, rgba(45, 226, 195, 0.14), transparent 60%) padding-box,
+    linear-gradient(180deg, rgba(24, 22, 52, 0.96), rgba(12, 12, 22, 0.96)) padding-box,
+    linear-gradient(
+        140deg,
+        rgba(165, 180, 252, 0.75),
+        rgba(161, 53, 255, 0.25) 45%,
+        rgba(45, 226, 195, 0.55)
+      )
+      border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 18px 40px -18px rgba(99, 102, 241, 0.65);
+}
+
+.effects-panel-enter {
+  animation: panel-rise 0.6s $ease-out 0.35s both;
+}
+
+@keyframes panel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+html[data-perf="low"] {
+  .effects-button.is-new::after,
+  .effects-popover,
+  .effects-panel-enter {
+    animation: none;
+  }
+}
+
 // ---------- Themes ----------
 // Dark is the base design. Light theme works by re-pointing Tailwind's colour
 // variables (text-white, bg-white/5 … all read --color-white), so most
@@ -2244,6 +2362,46 @@ html[data-theme="light"] {
       inset 0 1px 0 #fff,
       0 18px 40px -24px rgba(49, 46, 129, 0.4);
   }
+  .quality-bars {
+    color: #4f46e5;
+  }
+  .effects-button {
+    background:
+      linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(13, 148, 136, 0.06)) padding-box,
+      linear-gradient(135deg, rgba(99, 102, 241, 0.55), rgba(13, 148, 136, 0.4)) border-box;
+    &.is-new::after {
+      border-color: rgba(79, 70, 229, 0.6);
+    }
+  }
+  .effects-option {
+    color: rgba(17, 18, 43, 0.75);
+    &:hover {
+      background: rgba(79, 70, 229, 0.06);
+    }
+    &.is-checked {
+      color: #11122b;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(147, 51, 234, 0.08));
+      box-shadow: inset 0 0 0 1px rgba(79, 70, 229, 0.4);
+    }
+  }
+  .effects-segments {
+    background: rgba(79, 70, 229, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(79, 70, 229, 0.1);
+  }
+  .effects-panel {
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgba(99, 102, 241, 0.14), transparent 60%) padding-box,
+      radial-gradient(90% 80% at 100% 100%, rgba(13, 148, 136, 0.1), transparent 60%) padding-box,
+      linear-gradient(180deg, #ffffff, #f7f7fd) padding-box,
+      linear-gradient(
+          140deg,
+          rgba(99, 102, 241, 0.6),
+          rgba(147, 51, 234, 0.2) 45%,
+          rgba(13, 148, 136, 0.45)
+        )
+        border-box;
+    box-shadow: 0 18px 40px -22px rgba(79, 70, 229, 0.45);
+  }
   .orbit-core {
     background:
       radial-gradient(circle at 30% 25%, rgba(129, 140, 248, 0.22), transparent 60%) padding-box,
@@ -2418,4 +2576,33 @@ html.wave-active {
   to {
     --wave-r: var(--wave-end, 200vmax);
   }
+}
+
+// Bars on the glossy icon tile in the menu card read white in both themes.
+.effects-panel .glossy-icon .quality-bars {
+  color: #fff;
+}
+
+// Phones: a dot on the menu button until the effects setting has been seen.
+.menu-new-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a5b4fc, #2de2c3);
+  box-shadow: 0 0 0 2px var(--color-ink, #0b0b12);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(165, 180, 252, 0.8);
+    animation: effects-ping 2s ease-out infinite;
+  }
+}
+html[data-perf="low"] .menu-new-dot::after {
+  animation: none;
 }

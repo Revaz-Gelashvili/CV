@@ -5,6 +5,7 @@ import { useScrollLock } from "@/hooks/useScrollLock";
 import { cn } from "@/lib/cn";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { EffectsPanel } from "@/components/ui/EffectsControl";
 import { CloseIcon, Command } from "@/components/ui/Icons";
 
 interface MobileMenuProps {
@@ -94,13 +95,16 @@ export function MobileMenu({ open, onClose, onOpenPalette }: MobileMenuProps) {
             ))}
           </ol>
 
+          {/* Mounted only while open, so the panel animates in each time */}
+          {open && <EffectsPanel className="effects-panel-enter mt-8" />}
+
           <button
             type="button"
             onClick={() => {
               onClose();
               onOpenPalette();
             }}
-            className="mt-8 flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left text-white/70"
+            className="mt-4 flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left text-white/70"
           >
             <Command className="h-4 w-4" />
             {t("header.commands")}

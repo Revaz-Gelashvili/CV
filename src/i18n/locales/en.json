@@ -161,7 +161,16 @@
     "high": "Full",
     "medium": "Balanced",
     "low": "Lite",
-    "label": "Effects"
+    "label": "Effects",
+    "title": "Effects quality",
+    "hint": "If the site stutters on your device, pick a lighter level.",
+    "now": "Now",
+    "desc": {
+      "auto": "Picks the level for your device",
+      "high": "Every animation and effect",
+      "medium": "Smooth motion, lighter effects",
+      "low": "Minimal motion, saves battery"
+    }
   },
   "dashboard": {
     "welcome": "Welcome to my portfolio",
