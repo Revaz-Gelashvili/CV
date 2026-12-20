@@ -32,7 +32,7 @@ export const projects: readonly Project[] = [
   {
     id: "realEstateWebsite",
     image: Nestia,
-    live: "https://nestia-eta.vercel.app",
+    live: "https://www.nestia.ge",
     tags: [],
     featured: true,
   },
