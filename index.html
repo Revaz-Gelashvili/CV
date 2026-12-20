@@ -11,14 +11,10 @@
     <meta name="author" content="Revaz Gelashvili" />
     <meta name="theme-color" content="#050508" />
     <script>
-      // Apply the theme before first paint (no flash): saved choice, else the
-      // device's colour scheme. Mirrors readStoredTheme() in src/theme/theme.ts.
+      // Apply a saved light theme before first paint (no flash); dark is the
+      // default for first-time visitors. Mirrors src/theme/theme.ts.
       try {
-        var saved = localStorage.getItem("cv-theme");
-        var light = saved
-          ? saved === "light"
-          : window.matchMedia("(prefers-color-scheme: light)").matches;
-        if (light) {
+        if (localStorage.getItem("cv-theme") === "light") {
           document.documentElement.dataset.theme = "light";
           document.documentElement.style.colorScheme = "light";
         }

@@ -66,7 +66,49 @@
     "title": "My Skills",
     "subtitle": "Technologies I work with and my self-assessed level.",
     "tools": "Tools & back-end",
-    "learning": "learning"
+    "learning": "learning",
+    "hint": "Pick a tile to learn more",
+    "dialog": {
+      "level": "Level",
+      "about": "About the technology",
+      "note": "In my words",
+      "usedIn": "Used in",
+      "close": "Close"
+    },
+    "items": {
+      "html5": {
+        "about": "The markup language of the web: page structure, semantics, forms and media. Good HTML is the foundation of accessibility and SEO.",
+        "note": "I start every layout with clean, semantic markup — it keeps pages accessible and easy to style."
+      },
+      "css3": {
+        "about": "The styling language of the web: Flexbox and Grid layouts, responsive design, animations and custom properties.",
+        "note": "Pixel-perfect, fully responsive layouts are my strongest side — I like matching a design to the pixel on every screen."
+      },
+      "javascript": {
+        "about": "The programming language of the browser: interactivity, the DOM, async requests — and the base of every modern framework.",
+        "note": "JavaScript taught me to think in logic: calling APIs, handling state and making the interface respond to the user."
+      },
+      "typescript": {
+        "about": "JavaScript with static types: it catches mistakes before the code runs and keeps large codebases maintainable.",
+        "note": "I reach for TypeScript in new projects — types make refactoring safe. This site is written in it."
+      },
+      "react": {
+        "about": "A library for building interfaces from components, with declarative rendering and a huge ecosystem.",
+        "note": "My main tool: Saubari, WishlistTV and this very site are built with React."
+      },
+      "bootstrap": {
+        "about": "A CSS framework with a ready-made grid and components for building responsive pages quickly.",
+        "note": "Bootstrap taught me to think in grids, and it still helps me get a responsive prototype up fast."
+      },
+      "tailwind": {
+        "about": "A utility-first CSS framework: styles are composed in the markup on top of a consistent design system.",
+        "note": "My favourite way to style today — fast to iterate and consistent across a project, this site included."
+      },
+      "sass": {
+        "about": "A CSS preprocessor with variables, nesting and mixins that keeps large stylesheets organised.",
+        "note": "I use SCSS for complex styling and animation — the effects on this site are written in it."
+      }
+    }
   },
   "about": {
     "title": "About Me",

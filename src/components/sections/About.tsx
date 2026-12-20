@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { usePauseOffscreen } from "@/hooks/usePauseOffscreen";
 import { useTranslation } from "react-i18next";
 import { spokenLanguages } from "@/data/education";
 import { LANGUAGE_LOCALES } from "@/i18n/config";
@@ -91,10 +92,11 @@ function ProfileCard() {
 export function About() {
   const { t } = useTranslation();
   const { language } = useLanguage();
+  const pauseRef = usePauseOffscreen<HTMLElement>();
   const now = useNow();
 
   return (
-    <section id="about" aria-labelledby="about-title" className="py-24 md:py-32">
+    <section ref={pauseRef} id="about" aria-labelledby="about-title" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="about-title"

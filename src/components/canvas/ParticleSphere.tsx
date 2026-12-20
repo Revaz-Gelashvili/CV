@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { usePerformance } from "@/perf/context";
-import { cn } from "@/lib/cn";
 import { useCanvasLoop } from "./useCanvasLoop";
 
-const COUNTS = { high: 2200, medium: 1200, low: 700 } as const;
+const COUNTS = { high: 2600, medium: 1400, low: 700 } as const;
 
 /** Evenly spread points on a unit sphere (Fibonacci lattice). */
 function fibonacciSphere(n: number): Float32Array {
@@ -20,121 +19,224 @@ function fibonacciSphere(n: number): Float32Array {
   return pts;
 }
 
-/** Per-point burst offsets: mostly outward along the normal, with some sideways jitter. */
+/**
+ * Where each point flies when the sphere bursts: far out along its normal
+ * (1.5–8 radii) with a random sideways kick, so the cloud fills the screen.
+ */
 function scatterField(base: Float32Array): Float32Array {
   const out = new Float32Array(base.length);
-  let seed = 7;
+  let seed = 11;
   const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
   for (let i = 0; i < base.length; i += 3) {
-    const dist = 0.85 + Math.abs(rand()) * 1.5;
-    out[i] = base[i]! * dist + rand() * 0.45;
-    out[i + 1] = base[i + 1]! * dist + rand() * 0.45;
-    out[i + 2] = base[i + 2]! * dist + rand() * 0.45;
+    const dist = 1.5 + Math.abs(rand()) ** 1.6 * 6.5;
+    out[i] = base[i]! * dist + rand() * 1.4;
+    out[i + 1] = base[i + 1]! * dist + rand() * 1.4;
+    out[i + 2] = base[i + 2]! * dist + rand() * 1.2;
   }
   return out;
 }
 
-const easeOut = (t: number) => 1 - (1 - t) ** 3;
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+// Colour ramps by latitude, per theme.
+const RAMPS = {
+  dark: [
+    [45, 226, 195],
+    [99, 102, 241],
+    [161, 53, 255],
+  ],
+  light: [
+    [13, 148, 136],
+    [79, 70, 229],
+    [147, 51, 234],
+  ],
+} as const;
+const COLOR_STEPS = 8;
+const ALPHA_STEPS = 6;
 
-/** Burst cycle (seconds): hold → burst → drift → re-assemble. 0 = sphere, 1 = scattered. */
-const CYCLE = { hold: 7, burst: 1.1, drift: 1.3, gather: 2.2 } as const;
-const PERIOD = CYCLE.hold + CYCLE.burst + CYCLE.drift + CYCLE.gather;
-function burstAmount(time: number): number {
-  const t = (time + 3) % PERIOD; // first burst ~4 s after load
-  if (t < CYCLE.hold) return 0;
-  const b = t - CYCLE.hold;
-  if (b < CYCLE.burst) return easeOut(b / CYCLE.burst);
-  const d = b - CYCLE.burst;
-  if (d < CYCLE.drift) return 1;
-  return 1 - easeInOut((d - CYCLE.drift) / CYCLE.gather);
+function ramp(theme: keyof typeof RAMPS): string[] {
+  const stops = RAMPS[theme];
+  return Array.from({ length: COLOR_STEPS }, (_, i) => {
+    const t = i / (COLOR_STEPS - 1);
+    const seg = t < 0.5 ? 0 : 1;
+    const k = t < 0.5 ? t * 2 : (t - 0.5) * 2;
+    const a = stops[seg]!;
+    const b = stops[seg + 1]!;
+    return `rgb(${a.map((v, j) => Math.round(v + (b[j]! - v) * k)).join(",")})`;
+  });
 }
 
-// Teal → indigo → violet, picked by latitude.
-const PALETTE: [number, number, number][] = [
-  [45, 226, 195],
-  [99, 102, 241],
-  [161, 53, 255],
-];
-function colorAt(t: number): string {
-  const seg = t < 0.5 ? 0 : 1;
-  const k = t < 0.5 ? t * 2 : (t - 0.5) * 2;
-  const a = PALETTE[seg]!;
-  const b = PALETTE[seg + 1]!;
-  return `rgb(${a.map((v, i) => Math.round(v + (b[i]! - v) * k)).join(",")})`;
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+interface Props {
+  /** Square element in the hero that the sphere is centred on and sized to. */
+  anchor: RefObject<HTMLElement | null>;
 }
 
 /**
- * Rotating, breathing point-cloud sphere that leans toward the pointer and
- * every few seconds bursts apart and gathers back together.
- * Point count, pixel ratio and animation scale with the device tier.
+ * Point-cloud sphere behind the hero. Scrolling down blows it apart into a
+ * screen-wide cloud of particles; scrolling back up gathers it again.
+ *
+ * Drawn on a fixed, full-viewport canvas so the particles can leave the hero.
+ * Points are bucketed by colour and depth and each bucket is filled as one
+ * path (≈50 fills per frame instead of thousands of style changes). The loop
+ * sleeps once the cloud has fully dispersed off-screen.
  */
-export function ParticleSphere({ className }: { className?: string }) {
+export function ParticleSphere({ anchor }: Props) {
   const { tier } = usePerformance();
-  const points = useMemo(() => fibonacciSphere(COUNTS[tier]), [tier]);
+  const animate = tier !== "low";
+  const n = COUNTS[tier];
+  const points = useMemo(() => fibonacciSphere(n), [n]);
   const scatter = useMemo(() => scatterField(points), [points]);
-  const colors = useMemo(() => Array.from({ length: 24 }, (_, i) => colorAt(i / 23)), []);
+  const colorIndex = useMemo(() => {
+    const idx = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      idx[i] = Math.round(((points[i * 3 + 1]! + 1) / 2) * (COLOR_STEPS - 1));
+    }
+    return idx;
+  }, [points, n]);
+  const palettes = useMemo(() => ({ dark: ramp("dark"), light: ramp("light") }), []);
+
+  // Per-bucket coordinate buffers (x, y, size), reused every frame.
+  const buckets = useMemo(
+    () =>
+      Array.from({ length: COLOR_STEPS * ALPHA_STEPS }, () => ({
+        data: new Float32Array(n * 3),
+        count: 0,
+      })),
+    [n],
+  );
+
   const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+  const burst = useRef(0);
+  const lastTime = useRef(0);
 
   useEffect(() => {
-    if (tier === "low") return;
+    if (!animate) return;
     const onMove = (e: PointerEvent) => {
       pointer.current.tx = (e.clientX / window.innerWidth - 0.5) * 2;
       pointer.current.ty = (e.clientY / window.innerHeight - 0.5) * 2;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [tier]);
+  }, [animate]);
 
   const ref = useCanvasLoop({
-    maxDpr: tier === "high" ? 2 : tier === "medium" ? 1.5 : 1,
-    animate: tier !== "low",
+    maxDpr: tier === "high" ? 1.75 : tier === "medium" ? 1.25 : 1,
+    animate,
+    wakeOn: (wake) => {
+      window.addEventListener("scroll", wake, { passive: true });
+      return () => window.removeEventListener("scroll", wake);
+    },
     draw: ({ ctx, width, height, time }) => {
       ctx.clearRect(0, 0, width, height);
+      // Anchor box in canvas coordinates (the canvas is fixed on capable
+      // devices, absolute inside the hero on the low tier).
+      const anchorBox = anchor.current?.getBoundingClientRect();
+      const canvasBox = ref.current?.getBoundingClientRect();
+      const box =
+        anchorBox && canvasBox
+          ? {
+              left: anchorBox.left - canvasBox.left,
+              top: anchorBox.top - canvasBox.top,
+              width: anchorBox.width,
+              bottom: anchorBox.bottom - canvasBox.top,
+            }
+          : null;
+      if (!box) return false;
+
+      // Scroll-driven burst, eased toward its target for a soft follow.
+      const target = animate
+        ? smooth(Math.min(1, Math.max(0, window.scrollY / (height * 0.8))))
+        : 0;
+      // Frame-rate independent easing (same feel at 30, 60 or 120 fps).
+      const dt = Math.min(0.1, Math.max(0, time - lastTime.current));
+      lastTime.current = time;
+      burst.current += (target - burst.current) * (1 - Math.exp(-dt * 6));
+      if (Math.abs(target - burst.current) < 0.001) burst.current = target;
+      const b = burst.current;
+
+      // Fully dispersed and scrolled away: nothing to draw, sleep until scroll.
+      if (b > 0.995 && box.bottom < -height * 0.4) return false;
+
       const p = pointer.current;
       p.x += (p.tx - p.x) * 0.05;
       p.y += (p.ty - p.y) * 0.05;
 
-      const cx = width / 2;
-      const cy = height / 2;
-      const radius = Math.min(width, height) * 0.36;
-      const burst = burstAmount(time);
-      const rotY = time * 0.18 + p.x * 0.6 + burst * 0.6;
-      const rotX = 0.35 + p.y * 0.35;
+      const cx = box.left + box.width / 2;
+      const cy = box.top + box.width / 2;
+      const radius = box.width * 0.36;
+      const rotY = time * 0.18 + p.x * 0.6 + b * 1.2;
+      const rotX = 0.35 + p.y * 0.35 - b * 0.4;
       const cosY = Math.cos(rotY);
       const sinY = Math.sin(rotY);
       const cosX = Math.cos(rotX);
       const sinX = Math.sin(rotX);
-      const size = tier === "high" ? 1.6 : 1.9;
+      const baseSize = tier === "high" ? 1.5 : 1.8;
+      const light = document.documentElement.dataset.theme === "light";
+      const colors = light ? palettes.light : palettes.dark;
+      const fade = 1 - b * 0.35;
 
-      for (let i = 0; i < points.length; i += 3) {
+      for (const bucket of buckets) bucket.count = 0;
+
+      for (let i = 0, k = 0; k < n; i += 3, k++) {
         let x = points[i]!;
         let y = points[i + 1]!;
         let z = points[i + 2]!;
-        // Organic "breathing" displacement along the normal.
+        // Organic breathing plus a slow drift once scattered.
         const wobble = 1 + 0.07 * Math.sin(x * 4 + time * 1.3) * Math.cos(y * 5 - time * 0.9);
-        x = x * wobble + (scatter[i]! - x) * burst;
-        y = y * wobble + (scatter[i + 1]! - y) * burst;
-        z = z * wobble + (scatter[i + 2]! - z) * burst;
-        // Rotate around Y, then X.
+        const drift = b * 0.25 * Math.sin(time * 0.6 + k);
+        x = x * wobble + (scatter[i]! + drift - x) * b;
+        y = y * wobble + (scatter[i + 1]! - drift - y) * b;
+        z = z * wobble + (scatter[i + 2]! - z) * b;
+
         const x1 = x * cosY - z * sinY;
         const z1 = x * sinY + z * cosY;
         const y1 = y * cosX - z1 * sinX;
         const z2 = y * sinX + z1 * cosX;
 
-        const depth = Math.min(1, Math.max(0, (z2 + 1.1) / 2.2)); // 0 (back) … 1 (front)
-        const persp = 0.75 + depth * 0.45;
+        // Perspective: particles flying toward the viewer grow and spread.
+        const persp = 2.6 / Math.max(0.6, 2.6 - z2 * 0.55);
         const sx = cx + x1 * radius * persp;
         const sy = cy + y1 * radius * persp;
-        ctx.globalAlpha = (0.12 + depth * 0.88) * (1 - burst * 0.35);
-        const lat = Math.min(1, Math.max(0, (points[i + 1]! + 1) / 2));
-        ctx.fillStyle = colors[Math.round(lat * 23)] ?? colors[0]!;
-        const s = size * (0.5 + depth);
-        ctx.fillRect(sx, sy, s, s);
+        if (sx < -10 || sy < -10 || sx > width + 10 || sy > height + 10) continue;
+
+        const depth = Math.min(1, Math.max(0, (z2 + 1.2) / 2.4));
+        const level = Math.min(ALPHA_STEPS - 1, Math.floor(depth * ALPHA_STEPS));
+        const bucket = buckets[colorIndex[k]! * ALPHA_STEPS + level]!;
+        const s = baseSize * (0.5 + depth) * Math.min(3, persp);
+        const o = bucket.count * 3;
+        bucket.data[o] = sx;
+        bucket.data[o + 1] = sy;
+        bucket.data[o + 2] = s;
+        bucket.count++;
+      }
+
+      for (let c = 0; c < COLOR_STEPS; c++) {
+        ctx.fillStyle = colors[c]!;
+        for (let a = 0; a < ALPHA_STEPS; a++) {
+          const bucket = buckets[c * ALPHA_STEPS + a]!;
+          if (bucket.count === 0) continue;
+          ctx.globalAlpha = (0.14 + ((a + 0.5) / ALPHA_STEPS) * 0.86) * fade * (light ? 0.9 : 1);
+          ctx.beginPath();
+          const d = bucket.data;
+          for (let j = 0; j < bucket.count * 3; j += 3)
+            ctx.rect(d[j]!, d[j + 1]!, d[j + 2]!, d[j + 2]!);
+          ctx.fill();
+        }
       }
       ctx.globalAlpha = 1;
+      return true;
     },
   });
 
-  return <canvas ref={ref} aria-hidden="true" className={cn("h-full w-full", className)} />;
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden="true"
+      className={
+        animate
+          ? "sphere-layer pointer-events-none fixed inset-0 -z-[5] h-full w-full"
+          : "pointer-events-none absolute inset-0 h-full w-full"
+      }
+    />
+  );
 }

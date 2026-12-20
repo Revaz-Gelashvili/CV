@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { usePauseOffscreen } from "@/hooks/usePauseOffscreen";
 import { useTranslation } from "react-i18next";
 import { education, softSkills } from "@/data/education";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
@@ -9,10 +10,16 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Education() {
   const { t } = useTranslation();
+  const pauseRef = usePauseOffscreen<HTMLElement>();
   const lineRef = useScrollProgress<HTMLOListElement>({ start: 0.85, end: 0.1 });
 
   return (
-    <section id="education" aria-labelledby="education-title" className="py-24 md:py-32">
+    <section
+      ref={pauseRef}
+      id="education"
+      aria-labelledby="education-title"
+      className="py-24 md:py-32"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="education-title"

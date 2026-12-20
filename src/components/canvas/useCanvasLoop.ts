@@ -13,22 +13,27 @@ interface Options {
   maxDpr: number;
   /** false → draw a single frame and stop (static render). */
   animate: boolean;
-  draw: (frame: CanvasFrame) => void;
+  /** Return `false` to let the loop sleep until `wake` is called. */
+  draw: (frame: CanvasFrame) => boolean | void;
   /** Called on (re)size before drawing. */
   setup?: (width: number, height: number) => void;
+  /** Subscribe to events that should wake a sleeping loop; return a cleanup. */
+  wakeOn?: (wake: () => void) => () => void;
 }
 
 /**
  * Sizes a canvas to its box, runs a requestAnimationFrame loop and pauses it
  * while the canvas is off-screen or the tab is hidden.
  */
-export function useCanvasLoop({ maxDpr, animate, draw, setup }: Options) {
+export function useCanvasLoop({ maxDpr, animate, draw, setup, wakeOn }: Options) {
   const ref = useRef<HTMLCanvasElement>(null);
   const drawRef = useRef(draw);
   const setupRef = useRef(setup);
+  const wakeOnRef = useRef(wakeOn);
   useEffect(() => {
     drawRef.current = draw;
     setupRef.current = setup;
+    wakeOnRef.current = wakeOn;
   });
 
   useEffect(() => {
@@ -44,8 +49,15 @@ export function useCanvasLoop({ maxDpr, animate, draw, setup }: Options) {
 
     const render = () => {
       frame = 0;
-      drawRef.current({ ctx, width, height, time: (performance.now() - start) / 1000 });
-      if (animate && visible && !document.hidden) frame = requestAnimationFrame(render);
+      const keepGoing = drawRef.current({
+        ctx,
+        width,
+        height,
+        time: (performance.now() - start) / 1000,
+      });
+      if (keepGoing !== false && animate && visible && !document.hidden) {
+        frame = requestAnimationFrame(render);
+      }
     };
     const kick = () => {
       if (!frame) frame = requestAnimationFrame(render);
@@ -72,6 +84,7 @@ export function useCanvasLoop({ maxDpr, animate, draw, setup }: Options) {
     io.observe(canvas);
     const onVisibility = () => !document.hidden && kick();
     document.addEventListener("visibilitychange", onVisibility);
+    const unsubscribe = animate ? wakeOnRef.current?.(kick) : undefined;
     resize();
 
     return () => {
@@ -79,6 +92,7 @@ export function useCanvasLoop({ maxDpr, animate, draw, setup }: Options) {
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
+      unsubscribe?.();
     };
   }, [animate, maxDpr]);
 

@@ -5,33 +5,13 @@ export type Theme = "dark" | "light";
 const STORAGE_KEY = "cv-theme";
 const THEME_COLOR: Record<Theme, string> = { dark: "#050508", light: "#f6f6fb" };
 
-const systemQuery = () =>
-  typeof window.matchMedia === "function"
-    ? window.matchMedia("(prefers-color-scheme: light)")
-    : null;
-
-function storedTheme(): Theme | null {
-  try {
-    const v = localStorage.getItem(STORAGE_KEY);
-    return v === "light" || v === "dark" ? v : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Saved choice → the device's colour scheme → dark. */
+/** Saved choice → dark. Dark is the default for first-time visitors. */
 export function readStoredTheme(): Theme {
-  return storedTheme() ?? (systemQuery()?.matches ? "light" : "dark");
-}
-
-/**
- * Until the visitor picks a theme by hand, follow the device when it switches
- * (e.g. automatic light/dark by time of day).
- */
-export function followSystemTheme(): void {
-  systemQuery()?.addEventListener("change", (e) => {
-    if (storedTheme() === null) applyTheme(e.matches ? "light" : "dark", false);
-  });
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
 }
 
 export function getTheme(): Theme {

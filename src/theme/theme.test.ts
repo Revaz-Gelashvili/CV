@@ -18,16 +18,13 @@ describe("readStoredTheme", () => {
     localStorage.clear();
   });
 
-  it("follows the device colour scheme when nothing is saved", () => {
+  it("defaults to dark for first-time visitors, whatever the device prefers", () => {
     mockScheme(true);
-    expect(readStoredTheme()).toBe("light");
-    mockScheme(false);
     expect(readStoredTheme()).toBe("dark");
   });
 
-  it("prefers the visitor's saved choice over the device", () => {
-    mockScheme(true);
-    localStorage.setItem("cv-theme", "dark");
-    expect(readStoredTheme()).toBe("dark");
+  it("restores the visitor's saved choice", () => {
+    localStorage.setItem("cv-theme", "light");
+    expect(readStoredTheme()).toBe("light");
   });
 });

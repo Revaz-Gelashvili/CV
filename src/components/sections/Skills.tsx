@@ -1,105 +1,109 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { usePauseOffscreen } from "@/hooks/usePauseOffscreen";
 import { useTranslation } from "react-i18next";
-import { skills, tools } from "@/data/skills";
+import { skills, tools, type Skill } from "@/data/skills";
 import { brandColor } from "@/data/brands";
 import { useInView } from "@/hooks/useInView";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { cn } from "@/lib/cn";
 import { BrandIcon } from "@/components/ui/BrandIcon";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/ui/Reveal";
+import { SkillDialog } from "@/components/ui/SkillDialog";
 
-const ROTATE = [-14, 9, -6, 12, 7, -10, 13, -8];
-const DEPTH = [60, -40, 90, -20, 30, 110, -60, 50];
-
-/**
- * Pull each tile toward the centre of the grid (in % of its own size), so at
- * progress 0 the tiles sit in a loose, rotated pile and spread into the grid
- * as the section scrolls in. Separate offsets for the 2- and 4-column layouts.
- */
-function pileOffsets(i: number) {
-  const cl = i % 4;
-  const rl = Math.floor(i / 4);
-  const cs = i % 2;
-  const rs = Math.floor(i / 2);
-  return {
-    "--sxl": `${(1.5 - cl) * 62}%`,
-    "--syl": `${(0.5 - rl) * 52}%`,
-    "--sxs": `${(0.5 - cs) * 58}%`,
-    "--sys": `${(1.5 - rs) * 62}%`,
-    "--sr": `${ROTATE[i % ROTATE.length]}deg`,
-    "--sz": `${DEPTH[i % DEPTH.length]}px`,
-  };
-}
+const STEP = 360 / skills.length;
 
 /**
- * Glossy skill tiles that assemble from a scattered 3D pile into a grid as
- * the section scrolls in, then idle with a gentle float. Static on low tier.
+ * Skills orbit: as the section scrolls in, the tiles fly out of the centre
+ * onto a ring and then slowly circle a core labelled "My skills". Clicking a
+ * tile grows it into a panel with a note on the technology. The orbit pauses
+ * while a tile is hovered or focused; on the low tier it stands still.
  */
 export function Skills() {
   const { t } = useTranslation();
-  const stageRef = useScrollProgress<HTMLDivElement>({ start: 0.95, end: 0.4 });
-  const { ref, inView } = useInView<HTMLUListElement>({ threshold: 0.3 });
+  const pauseRef = usePauseOffscreen<HTMLElement>();
+  const orbitRef = useScrollProgress<HTMLDivElement>({ start: 0.95, end: 0.35 });
   const toolsView = useInView<HTMLUListElement>({ threshold: 0.3 });
+  const [open, setOpen] = useState<{ skill: Skill; origin: HTMLElement } | null>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+
+  // Give focus back to the tile after the panel closes (once it is visible again).
+  useEffect(() => {
+    if (open) returnFocus.current = open.origin;
+    else if (returnFocus.current) {
+      returnFocus.current.focus({ preventScroll: true });
+      returnFocus.current = null;
+    }
+  }, [open]);
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="overflow-hidden py-24 md:py-32">
+    <section
+      ref={pauseRef}
+      id="skills"
+      aria-labelledby="skills-title"
+      className="overflow-hidden py-24 md:py-32"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading
-          id="skills-title"
-          index="03"
-          eyebrow={t("header.link1")}
-          title={t("skills.title")}
-          subtitle={t("skills.subtitle")}
-        />
-        <div ref={stageRef} className="skills-stage">
-          <ul
-            ref={ref}
-            className={cn(
-              "skills-plane grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4",
-              inView && "is-visible",
-            )}
-          >
+        <Reveal className="reveal-heading mx-auto mb-6 max-w-3xl text-center md:mb-10">
+          <p className="eyebrow mb-4">
+            <span className="text-white/40">03 /</span> {t("header.link1")}
+          </p>
+          <p className="reveal-sub text-base text-neutral-400 sm:text-lg">{t("skills.subtitle")}</p>
+        </Reveal>
+
+        <div ref={orbitRef} className={cn("orbit", open && "is-paused")}>
+          <div aria-hidden="true" className="orbit-track" />
+          <div className="orbit-core">
+            <h2 id="skills-title" className="orbit-title">
+              {t("skills.title")}
+            </h2>
+            <p className="orbit-hint">{t("skills.hint")}</p>
+          </div>
+          <ul className="orbit-ring">
             {skills.map((s, i) => (
               <li
                 key={s.name}
-                className="skill-tile"
+                className="orbit-slot"
                 style={
                   {
+                    "--a": `${i * STEP - 90}deg`,
                     "--i": i,
                     "--brand": brandColor(s.icon),
                     "--level": s.level / 100,
-                    ...pileOffsets(i),
                   } as CSSProperties
                 }
               >
-                <div className="skill-float group h-full rounded-2xl p-4 sm:p-5">
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="skill-icon grid h-12 w-12 place-items-center rounded-xl sm:h-14 sm:w-14">
-                      <BrandIcon name={s.icon} className="h-6 w-6 text-white sm:h-7 sm:w-7" />
-                    </span>
-                    <span className="font-mono text-lg font-semibold text-white/90 tabular-nums sm:text-xl">
-                      {s.level}
-                      <span className="text-xs text-white/40">%</span>
-                    </span>
-                  </div>
-                  <p className="mt-4 truncate font-semibold text-white sm:text-lg">{s.name}</p>
-                  <div
-                    role="progressbar"
-                    aria-label={s.name}
-                    aria-valuenow={s.level}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    className="skill-meter mt-3"
+                <div className="orbit-counter">
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-label={`${s.name}, ${s.level}%`}
+                    onClick={(e) => setOpen({ skill: s, origin: e.currentTarget })}
+                    className={cn("orbit-tile", open?.skill === s && "is-source")}
                   >
-                    <span />
-                  </div>
+                    <span className="flex items-start justify-between gap-1">
+                      <span className="skill-icon grid h-8 w-8 place-items-center rounded-lg sm:h-11 sm:w-11 sm:rounded-xl">
+                        <BrandIcon name={s.icon} className="h-4 w-4 text-white sm:h-6 sm:w-6" />
+                      </span>
+                      <span className="font-mono text-[0.7rem] font-semibold text-white/90 tabular-nums sm:text-base">
+                        {s.level}
+                        <span className="text-white/40">%</span>
+                      </span>
+                    </span>
+                    <span className="mt-1.5 block truncate text-left text-[0.7rem] font-semibold text-white sm:mt-3 sm:text-base">
+                      <span className="sm:hidden">{s.short ?? s.name}</span>
+                      <span className="hidden sm:inline">{s.name}</span>
+                    </span>
+                    <span className="skill-meter mt-2.5 hidden sm:block" aria-hidden="true">
+                      <span />
+                    </span>
+                  </button>
                 </div>
               </li>
             ))}
           </ul>
         </div>
 
-        <h3 className="eyebrow mt-20 mb-6 text-center">{t("skills.tools")}</h3>
+        <h3 className="eyebrow mt-16 mb-6 text-center">{t("skills.tools")}</h3>
         <ul
           ref={toolsView.ref}
           className={cn(
@@ -126,6 +130,9 @@ export function Skills() {
           ))}
         </ul>
       </div>
+      {open && (
+        <SkillDialog skill={open.skill} origin={open.origin} onClose={() => setOpen(null)} />
+      )}
     </section>
   );
 }

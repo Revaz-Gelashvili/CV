@@ -1,4 +1,5 @@
 import type { CSSProperties, ComponentType, SVGProps } from "react";
+import { usePauseOffscreen } from "@/hooks/usePauseOffscreen";
 import { useTranslation } from "react-i18next";
 import { useInView } from "@/hooks/useInView";
 import { cn } from "@/lib/cn";
@@ -19,10 +20,16 @@ const ITEMS: {
 
 export function StackHub() {
   const { t } = useTranslation();
+  const pauseRef = usePauseOffscreen<HTMLElement>();
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.2 });
 
   return (
-    <section id="stack" aria-labelledby="stack-title" className="overflow-hidden py-24 md:py-32">
+    <section
+      ref={pauseRef}
+      id="stack"
+      aria-labelledby="stack-title"
+      className="overflow-hidden py-24 md:py-32"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="stack-title"

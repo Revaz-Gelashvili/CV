@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { usePauseOffscreen } from "@/hooks/usePauseOffscreen";
 import { socials } from "@/data/profile";
 import { Reveal } from "@/components/ui/Reveal";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -7,10 +8,12 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 /** Closing call-to-action under a spotlight beam rising from the bottom. */
 export function Contact() {
   const { t } = useTranslation();
+  const pauseRef = usePauseOffscreen<HTMLElement>();
   const telegram = socials.find((s) => s.icon === "telegram")!;
 
   return (
     <section
+      ref={pauseRef}
       id="contact"
       aria-labelledby="contact-title"
       className="relative overflow-hidden pt-24 pb-40 md:pt-32 md:pb-56"

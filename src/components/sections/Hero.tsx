@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { usePauseOffscreen } from "@/hooks/usePauseOffscreen";
 import { useTranslation } from "react-i18next";
 import { profile } from "@/data/profile";
 import { ParticleSphere } from "@/components/canvas/ParticleSphere";
@@ -10,24 +12,32 @@ import { DashboardPreview } from "./DashboardPreview";
 
 export function Hero() {
   const { t } = useTranslation();
+  const pauseRef = usePauseOffscreen<HTMLElement>();
   const name = t("header.name");
   const accent = t("hero.accent");
   const first = name.replace(accent, "").trim();
+  const sphereAnchor = useRef<HTMLDivElement>(null);
   const dashRef = useScrollProgress<HTMLDivElement>({ start: 1.05, end: 0.45 });
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
+    <section
+      ref={pauseRef}
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative overflow-hidden"
+    >
       {/* Diagonal light beam */}
       <div aria-hidden="true" className="hero-beam" />
 
       <div className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl flex-col items-center justify-center px-5 pt-10 pb-16 text-center sm:px-8 md:pt-16">
-        {/* Point-cloud sphere behind the headline */}
+        {/* Point-cloud sphere behind the headline; bursts apart on scroll */}
         <div
+          ref={sphereAnchor}
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[min(115vw,46rem)] -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(circle,#000_45%,transparent_80%)] opacity-80"
-        >
-          <ParticleSphere />
-        </div>
+          className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[min(115vw,46rem)] -translate-x-1/2 -translate-y-1/2"
+        />
+        {/* Outside the anchor: a transformed parent would trap the fixed canvas. */}
+        <ParticleSphere anchor={sphereAnchor} />
 
         <Reveal className="relative">
           <p className="eyebrow !text-teal">{t("hero.eyebrow")}</p>
