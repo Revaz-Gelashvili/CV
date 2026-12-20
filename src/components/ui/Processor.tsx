@@ -175,6 +175,19 @@ export function Processor({ className, label = "</>" }: { className?: string; la
         <circle cx={C - PKG + 14} cy={C - PKG + 14} r="2.5" fill="#a5b4fc" opacity="0.8" />
       </svg>
 
+      {/* Medium tier: traces "light up" via one pulsing layer (opacity only) */}
+      {tier === "medium" && (
+        <svg
+          viewBox={`0 0 ${VIEW} ${VIEW}`}
+          className="proc-glow-traces absolute inset-0 h-full w-full overflow-visible"
+          aria-hidden="true"
+        >
+          {traces.map((t, i) => (
+            <path key={i} d={t.d} />
+          ))}
+        </svg>
+      )}
+
       {/* Die: HTML so it can use conic borders, blend and blur cheaply */}
       <div className="proc-die absolute top-1/2 left-1/2 grid aspect-square w-[27%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[22%]">
         <span className="proc-core" aria-hidden="true" />

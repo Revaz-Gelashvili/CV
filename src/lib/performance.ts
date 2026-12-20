@@ -61,6 +61,7 @@ export function classifyDevice(s: DeviceSignals): PerfTier {
     score += s.memory >= 8 ? 2 : s.memory >= 4 ? 1 : s.memory <= 2 ? -2 : 0;
   if (s.mobile) score -= 1;
 
+  if (score >= 0 && s.mobile) return "medium"; // phones: high-DPI, thermally limited
   if (score >= 2) return "high";
   if (score >= 0) return "medium";
   return "low";
@@ -79,16 +80,17 @@ const percentile = (xs: number[], p: number) => {
 
 /**
  * Refines the tier from real frame times (ms) measured while the page animates.
- * Smooth (~60 fps) devices may move up from medium; janky ones move down.
+ * Smooth (~60 fps) devices may move up from medium (unless `allowHigh` is
+ * false, as for phones); janky ones move down.
  */
-export function refineTier(current: PerfTier, frameTimes: number[]): PerfTier {
+export function refineTier(current: PerfTier, frameTimes: number[], allowHigh = true): PerfTier {
   if (frameTimes.length < 8) return current;
   const med = median(frameTimes);
   const p90 = percentile(frameTimes, 90);
 
   if (med > 28) return "low"; // below ~35 fps
   if (med > 20 || p90 > 40) return current === "high" ? "medium" : "low"; // below ~50 fps or heavy jank
-  if (current === "medium" && med <= 17.5 && p90 <= 22) return "high";
+  if (allowHigh && current === "medium" && med <= 17.5 && p90 <= 22) return "high";
   return current;
 }
 

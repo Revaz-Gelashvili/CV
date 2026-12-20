@@ -14,6 +14,11 @@ describe("classifyDevice", () => {
     expect(classifyDevice({ ...base, cores: 4, memory: 3, mobile: true })).toBe("medium");
   });
 
+  it("keeps strong phones at medium: the hero probe can't see heavier sections", () => {
+    // Android flagship / mid-range: 8 cores, Chrome caps deviceMemory at 8.
+    expect(classifyDevice({ ...base, cores: 8, memory: 8, mobile: true })).toBe("medium");
+  });
+
   it("treats weak devices as low", () => {
     expect(classifyDevice({ ...base, cores: 2, memory: 2 })).toBe("low");
   });
@@ -38,6 +43,10 @@ describe("refineTier", () => {
 
   it("promotes medium to high when frames are consistently fast", () => {
     expect(refineTier("medium", frames(16.7))).toBe("high");
+  });
+
+  it("never promotes when high is not allowed (phones)", () => {
+    expect(refineTier("medium", frames(8.3), false)).toBe("medium");
   });
 
   it("steps down one tier at ~45 fps", () => {

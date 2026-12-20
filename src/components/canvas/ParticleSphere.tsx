@@ -64,7 +64,7 @@ function ramp(theme: keyof typeof RAMPS): string[] {
   });
 }
 
-const smooth = (t: number) => t * t * (3 - 2 * t);
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 interface Props {
   /** Square element in the hero that the sphere is centred on and sized to. */
@@ -72,8 +72,9 @@ interface Props {
 }
 
 /**
- * Point-cloud sphere behind the hero. Scrolling down blows it apart into a
- * screen-wide cloud of particles; scrolling back up gathers it again.
+ * Point-cloud sphere behind the hero. Scrolling past a threshold plays a
+ * burst into a screen-wide cloud of particles; scrolling back to the top
+ * plays the gathering. Scroll starts the motion but never drives it.
  *
  * Drawn on a fixed, full-viewport canvas so the particles can leave the hero.
  * Points are bucketed by colour and depth and each bucket is filled as one
@@ -107,7 +108,7 @@ export function ParticleSphere({ anchor }: Props) {
 
   const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
   const burst = useRef(0);
-  const lastTime = useRef(0);
+  const tween = useRef({ from: 0, to: 0, start: 0, dur: 1 });
 
   useEffect(() => {
     if (!animate) return;
@@ -143,19 +144,24 @@ export function ParticleSphere({ anchor }: Props) {
           : null;
       if (!box) return false;
 
-      // Scroll-driven burst, eased toward its target for a soft follow.
-      const target = animate
-        ? smooth(Math.min(1, Math.max(0, window.scrollY / (height * 0.8))))
-        : 0;
-      // Frame-rate independent easing (same feel at 30, 60 or 120 fps).
-      const dt = Math.min(0.1, Math.max(0, time - lastTime.current));
-      lastTime.current = time;
-      burst.current += (target - burst.current) * (1 - Math.exp(-dt * 6));
-      if (Math.abs(target - burst.current) < 0.001) burst.current = target;
+      // Scroll only triggers the burst; the motion itself is a fixed-length
+      // tween, so fast or jittery scrolling can't scrub it. Hysteresis keeps
+      // it from flickering around the threshold.
+      const y = window.scrollY;
+      const tw = tween.current;
+      const want = !animate ? 0 : y > height * 0.22 ? 1 : y < height * 0.08 ? 0 : tw.to;
+      if (want !== tw.to) {
+        tw.from = burst.current;
+        tw.to = want;
+        tw.start = time;
+        tw.dur = 0.5 + 0.9 * Math.abs(want - tw.from);
+      }
+      const k = Math.min(1, (time - tw.start) / tw.dur);
+      burst.current = tw.from + (tw.to - tw.from) * easeInOut(k);
       const b = burst.current;
 
       // Fully dispersed and scrolled away: nothing to draw, sleep until scroll.
-      if (b > 0.995 && box.bottom < -height * 0.4) return false;
+      if (b === 1 && box.bottom < -height * 0.4) return false;
 
       const p = pointer.current;
       p.x += (p.tx - p.x) * 0.05;

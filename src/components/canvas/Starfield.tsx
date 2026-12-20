@@ -67,6 +67,8 @@ export function Starfield() {
   const ref = useCanvasLoop({
     maxDpr: tier === "high" ? 1.5 : 1,
     animate: tier !== "low",
+    // Slow twinkle and drift read the same at 30 fps on phones.
+    fps: tier === "high" ? 60 : 30,
     setup,
     draw: ({ ctx, width, height, time }) => {
       ctx.clearRect(0, 0, width, height);

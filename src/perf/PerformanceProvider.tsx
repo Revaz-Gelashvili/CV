@@ -48,7 +48,7 @@ export function PerformanceProvider({
     let cancelled = false;
 
     const run = async () => {
-      let next = refineTier(detected, await sampleFrames(90));
+      let next = refineTier(detected, await sampleFrames(90), !readSignals().mobile);
       const nav = navigator as Navigator & { getBattery?: () => Promise<BatteryManager> };
       try {
         const battery = await nav.getBattery?.();
@@ -79,6 +79,41 @@ export function PerformanceProvider({
     // Runs once on mount; `detected` is the starting point only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Jank watchdog: the start-up probe only sees the hero. While the visitor
+  // scrolls through heavier sections, sample frames now and then; two bad
+  // samples in a row step the automatic tier down for the rest of the session.
+  useEffect(() => {
+    if (mode !== "auto" || detected === "low") return;
+    let sampling = false;
+    let strikes = 0;
+    let lastRun = 0;
+    let cancelled = false;
+    const onScroll = () => {
+      const now = performance.now();
+      if (sampling || now - lastRun < 4000) return;
+      sampling = true;
+      void sampleFrames(60, 1500).then((times) => {
+        sampling = false;
+        lastRun = performance.now();
+        if (cancelled || document.hidden) return;
+        const next = refineTier(detected, times, false);
+        strikes = next === detected ? 0 : strikes + 1;
+        if (strikes < 2) return;
+        setDetected(next);
+        try {
+          sessionStorage.setItem(PERF_MEASURED_KEY, next);
+        } catch {
+          /* ignore */
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [mode, detected]);
 
   // Follow changes of the OS "reduce motion" setting.
   useEffect(() => {

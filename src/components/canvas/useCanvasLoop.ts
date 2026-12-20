@@ -19,13 +19,18 @@ interface Options {
   setup?: (width: number, height: number) => void;
   /** Subscribe to events that should wake a sleeping loop; return a cleanup. */
   wakeOn?: (wake: () => void) => () => void;
+  /**
+   * Frame-rate cap. Default 60: 90/120 Hz phones would otherwise redraw the
+   * canvas up to twice as often for no visible gain.
+   */
+  fps?: number;
 }
 
 /**
  * Sizes a canvas to its box, runs a requestAnimationFrame loop and pauses it
  * while the canvas is off-screen or the tab is hidden.
  */
-export function useCanvasLoop({ maxDpr, animate, draw, setup, wakeOn }: Options) {
+export function useCanvasLoop({ maxDpr, animate, draw, setup, wakeOn, fps = 60 }: Options) {
   const ref = useRef<HTMLCanvasElement>(null);
   const drawRef = useRef(draw);
   const setupRef = useRef(setup);
@@ -47,8 +52,17 @@ export function useCanvasLoop({ maxDpr, animate, draw, setup, wakeOn }: Options)
     let visible = true;
     const start = performance.now();
 
-    const render = () => {
+    const interval = 1000 / fps;
+    let last = -Infinity;
+
+    const render = (now = performance.now()) => {
       frame = 0;
+      // Skip this vsync if it comes too soon (2 ms slack for timer jitter).
+      if (animate && now - last < interval - 2) {
+        if (visible && !document.hidden) frame = requestAnimationFrame(render);
+        return;
+      }
+      last = now;
       const keepGoing = drawRef.current({
         ctx,
         width,
@@ -94,7 +108,7 @@ export function useCanvasLoop({ maxDpr, animate, draw, setup, wakeOn }: Options)
       document.removeEventListener("visibilitychange", onVisibility);
       unsubscribe?.();
     };
-  }, [animate, maxDpr]);
+  }, [animate, maxDpr, fps]);
 
   return ref;
 }

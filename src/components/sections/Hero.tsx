@@ -7,7 +7,6 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 import { ArrowRight } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
-import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { DashboardPreview } from "./DashboardPreview";
 
 export function Hero() {
@@ -17,7 +16,6 @@ export function Hero() {
   const accent = t("hero.accent");
   const first = name.replace(accent, "").trim();
   const sphereAnchor = useRef<HTMLDivElement>(null);
-  const dashRef = useScrollProgress<HTMLDivElement>({ start: 1.05, end: 0.45 });
 
   return (
     <section
@@ -93,7 +91,7 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-3 pb-20 sm:px-8 md:pb-28">
-        <div ref={dashRef} className="dash-stage">
+        <div className="dash-stage">
           <Reveal delay={450} className="dash-tilt">
             <DashboardPreview />
           </Reveal>

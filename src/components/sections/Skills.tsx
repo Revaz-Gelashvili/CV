@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { skills, tools, type Skill } from "@/data/skills";
 import { brandColor } from "@/data/brands";
 import { useInView } from "@/hooks/useInView";
-import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { usePerformance } from "@/perf/context";
 import { cn } from "@/lib/cn";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,15 +13,18 @@ import { SkillDialog } from "@/components/ui/SkillDialog";
 const STEP = 360 / skills.length;
 
 /**
- * Skills orbit: as the section scrolls in, the tiles fly out of the centre
- * onto a ring and then slowly circle a core labelled "My skills". Clicking a
+ * Skills orbit: once the section scrolls into view, the tiles fly out of the
+ * centre onto a ring (a fixed-length transition, not scroll-scrubbed) and
+ * then slowly circle a core labelled "My skills". Clicking a
  * tile grows it into a panel with a note on the technology. The orbit pauses
  * while a tile is hovered or focused; on the low tier it stands still.
  */
 export function Skills() {
   const { t } = useTranslation();
   const pauseRef = usePauseOffscreen<HTMLElement>();
-  const orbitRef = useScrollProgress<HTMLDivElement>({ start: 0.95, end: 0.35 });
+  const { tier } = usePerformance();
+  const orbit = useInView<HTMLDivElement>({ threshold: 0.3 });
+  const active = orbit.inView || tier === "low";
   const toolsView = useInView<HTMLUListElement>({ threshold: 0.3 });
   const [open, setOpen] = useState<{ skill: Skill; origin: HTMLElement } | null>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -50,7 +53,7 @@ export function Skills() {
           <p className="reveal-sub text-base text-neutral-400 sm:text-lg">{t("skills.subtitle")}</p>
         </Reveal>
 
-        <div ref={orbitRef} className={cn("orbit", open && "is-paused")}>
+        <div ref={orbit.ref} className={cn("orbit", active && "is-active", open && "is-paused")}>
           <div aria-hidden="true" className="orbit-track" />
           <div className="orbit-core">
             <h2 id="skills-title" className="orbit-title">

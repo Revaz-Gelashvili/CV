@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 import { usePauseOffscreen } from "@/hooks/usePauseOffscreen";
 import { useTranslation } from "react-i18next";
 import { education, softSkills } from "@/data/education";
-import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { useInView } from "@/hooks/useInView";
+import { cn } from "@/lib/cn";
 import { Award, GraduationCap } from "@/components/ui/Icons";
 import { HangingTags } from "@/components/ui/HangingTags";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,7 +12,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export function Education() {
   const { t } = useTranslation();
   const pauseRef = usePauseOffscreen<HTMLElement>();
-  const lineRef = useScrollProgress<HTMLOListElement>({ start: 0.85, end: 0.1 });
+  const line = useInView<HTMLOListElement>({ threshold: 0.15 });
 
   return (
     <section
@@ -30,7 +31,10 @@ export function Education() {
         />
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <ol ref={lineRef} className="timeline relative space-y-5 pl-8 sm:pl-10">
+          <ol
+            ref={line.ref}
+            className={cn("timeline relative space-y-5 pl-8 sm:pl-10", line.inView && "is-active")}
+          >
             <span aria-hidden="true" className="timeline-line" />
             {education.map((item, i) => {
               const Icon = item.kind === "degree" ? GraduationCap : Award;

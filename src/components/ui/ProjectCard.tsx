@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/cn";
 import { trackSpotlight } from "@/lib/spotlight";
+import { usePauseOffscreen } from "@/hooks/usePauseOffscreen";
 import { ArrowUpRight, Code } from "./Icons";
 import { ProjectCover } from "./ProjectCover";
 
@@ -9,6 +10,8 @@ export function ProjectCard({ project }: { project: Project }) {
   const { t } = useTranslation();
   const title = t(`projects.${project.id}.title`);
   const featured = project.featured === true;
+  // Each card pauses its cover animations while it is off-screen.
+  const pauseRef = usePauseOffscreen<HTMLElement>();
   const url = new URL(project.live);
   const host = url.hostname.endsWith("github.io")
     ? `github.io/${url.pathname.split("/")[1] ?? ""}`
@@ -16,6 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article
+      ref={pauseRef}
       onPointerMove={trackSpotlight}
       className={cn(
         "spotlight glass group flex h-full flex-col overflow-hidden rounded-3xl p-3 transition-transform duration-500 sm:p-4",

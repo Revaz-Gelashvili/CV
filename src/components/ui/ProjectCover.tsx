@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { CoverKind } from "@/data/projects";
 import { cn } from "@/lib/cn";
+import { usePerformance } from "@/perf/context";
 
 /** Accent pair per cover: glow colour and secondary tint, all on the site's indigo base. */
 const ACCENTS: Record<CoverKind, [string, string]> = {
@@ -68,7 +69,8 @@ const GLYPHS: Record<CoverKind, ReactNode> = {
 };
 
 /** Kind-specific background drawing, 320×200, cropped to fill. */
-function Scene({ kind }: { kind: CoverKind }) {
+/** `motion` false: SMIL is skipped (it ignores CSS pausing and repaints the SVG). */
+function Scene({ kind, motion }: { kind: CoverKind; motion: boolean }) {
   switch (kind) {
     case "estate":
       return (
@@ -119,16 +121,20 @@ function Scene({ kind }: { kind: CoverKind }) {
       return (
         <>
           <path d="M60 100 C 120 30 200 30 260 100" className="cover-dash" />
-          <circle r="3" className="cover-accent-fill">
-            <animateMotion
-              dur="2.4s"
-              repeatCount="indefinite"
-              path="M60 100 C 120 30 200 30 260 100"
-              keyPoints="0;1;0"
-              keyTimes="0;0.5;1"
-              calcMode="linear"
-            />
-          </circle>
+          {motion ? (
+            <circle r="3" className="cover-accent-fill">
+              <animateMotion
+                dur="2.4s"
+                repeatCount="indefinite"
+                path="M60 100 C 120 30 200 30 260 100"
+                keyPoints="0;1;0"
+                keyTimes="0;0.5;1"
+                calcMode="linear"
+              />
+            </circle>
+          ) : (
+            <circle cx="160" cy="47.5" r="3" className="cover-accent-fill" />
+          )}
           {[60, 260].map((x) => (
             <g key={x}>
               <circle cx={x} cy="100" r="18" className="cover-ring-static" />
@@ -292,6 +298,7 @@ export function ProjectCover({
   className?: string;
 }) {
   const [a, b] = ACCENTS[kind];
+  const { tier } = usePerformance();
   return (
     <div
       aria-hidden="true"
@@ -303,7 +310,7 @@ export function ProjectCover({
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 h-full w-full"
       >
-        <Scene kind={kind} />
+        <Scene kind={kind} motion={tier === "high"} />
       </svg>
       {featured && (
         <>

@@ -39,7 +39,7 @@ export function DashboardPreview() {
       ref={ref}
       className={cn("dashboard theme-dark relative rounded-[1.75rem] p-px", inView && "is-visible")}
     >
-      <div className="relative overflow-hidden rounded-[1.7rem] bg-[#0c0c14]/90 p-4 backdrop-blur-xl sm:p-6">
+      <div className="relative overflow-hidden rounded-[1.7rem] bg-[#0c0c14]/95 p-4 sm:p-6">
         {/* Top bar */}
         <div {...item(0)}>
           <div className="flex items-center justify-between gap-3">
