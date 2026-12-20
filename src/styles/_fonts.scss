@@ -1,34 +1,40 @@
 @font-face {
   font-family: "BPG Nino Mtavruli";
-  src: url("../Fonts/bpg_nino_mtavruli_normal.ttf") format("truetype");
+  src: url("../assets/fonts/bpg_nino_mtavruli_normal.ttf") format("truetype");
   font-display: swap;
+  unicode-range: U+10A0-10FF, U+1C90-1CBF;
 }
 
 @font-face {
   font-family: "Georgian Font V2";
-  src: url("../Fonts/LGVBebasNeue-Regular-73130894047.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
+  src: url("../assets/fonts/LGVBebasNeue-Regular-73130894047.ttf") format("truetype");
   font-display: swap;
   unicode-range: U+10A0-10FF;
 }
 
 @font-face {
   font-family: "BPG Arial 2009";
-  src: url("../Fonts/bpg_arial_2009.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
+  src: url("../assets/fonts/bpg_arial_2009.ttf") format("truetype");
   font-display: swap;
+  unicode-range: U+10A0-10FF, U+1C90-1CBF;
 }
 
-body.en {
+// Per-language font stacks; Georgian glyphs fall through to the Georgian faces.
+body[data-lang="en"] {
   font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;
 }
 
-body.ka {
-  font-family: "Georgian Font V2", "BPG Nino Mtavruli", sans-serif;
+body[data-lang="ru"] {
+  font-family: "Roboto", "Noto Sans", sans-serif;
 }
 
-body.ru {
-  font-family: "Roboto", "Noto Sans", sans-serif;
+body[data-lang="ka"] {
+  font-family: "Georgian Font V2", "BPG Nino Mtavruli", "Plus Jakarta Sans", sans-serif;
+
+  // The display face is all-caps; body copy reads better in BPG Arial.
+  p,
+  li,
+  .font-body {
+    font-family: "BPG Arial 2009", "Plus Jakarta Sans", sans-serif;
+  }
 }

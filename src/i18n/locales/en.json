@@ -1,0 +1,93 @@
+{
+  "header": {
+    "name": "Revaz Gelashvili",
+    "link1": "Skills",
+    "link2": "Projects",
+    "link3": "Contact",
+    "position": "Frontend Developer",
+    "link4": "About",
+    "skip": "Skip to content",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "commands": "Commands"
+  },
+  "hero": {
+    "title": "Front-End Developer & UI/UX Designer",
+    "description": "I build beautiful and functional web experiences with a focus on React, TypeScript, and modern UI/UX principles.",
+    "button": "View my work",
+    "greeting": "Hi, I'm",
+    "secondary": "GitHub",
+    "stats": {
+      "projects": "projects",
+      "technologies": "technologies",
+      "languages": "site languages"
+    },
+    "scroll": "Scroll"
+  },
+  "projects": {
+    "title": "My Projects",
+    "final-project": {
+      "title": "Final Project",
+      "description": "My final project when I studied"
+    },
+    "find-film": {
+      "title": "Movie Search",
+      "description": "My practice with API"
+    },
+    "currency": {
+      "title": "Currency Exchange",
+      "description": "My pre-designed layout and a well-adaptive website"
+    },
+    "weatherapp": {
+      "title": "Weather App",
+      "description": "Just Weather App"
+    },
+    "saubari": {
+      "title": "SaubariGE",
+      "description": "Anonymous chat for talking with strangers"
+    },
+    "wishlist": {
+      "title": "WishlistTV",
+      "description": "Find the movie you're looking for!"
+    },
+    "realEstateWebsite": {
+      "title": "Real Estate Website",
+      "description": "A startup with a live website for renting or buying real estate in Georgia. Under development..."
+    },
+    "subtitle": "Selected work — from study projects to a live startup.",
+    "live": "Live",
+    "code": "Code",
+    "featured": "Featured"
+  },
+  "skills": {
+    "title": "My Skills",
+    "subtitle": "Technologies I work with and my self-assessed level."
+  },
+  "about": {
+    "title": "About Me",
+    "description": "I am a junior front-end developer, actively engaged in developing and studying this craft. I like to do everything thoroughly. I believe that only new experiences provide fertile ground for development.",
+    "localTime": "Local time"
+  },
+  "contact": {
+    "title": "Let's build something together",
+    "description": "Have an idea or an offer? Write to me on any platform — I will get back to you."
+  },
+  "footer": {
+    "built": "Built with React, TypeScript & Tailwind CSS",
+    "top": "Back to top"
+  },
+  "palette": {
+    "placeholder": "Type a command or search…",
+    "empty": "Nothing found",
+    "navigation": "Navigation",
+    "language": "Language",
+    "links": "Links",
+    "open": "Open command palette",
+    "hint": "to open"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page does not exist or has been moved.",
+    "back": "Back to home"
+  }
+}

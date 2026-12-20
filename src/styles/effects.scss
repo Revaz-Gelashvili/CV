@@ -1,0 +1,349 @@
+@use "./tokens" as *;
+@use "./fonts";
+
+// ---------- Ambient background ----------
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(70% 55% at 50% 0%, $deep 0%, $ink 70%);
+
+  // Faint engineering grid, faded toward the edges.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(214, 203, 244, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(214, 203, 244, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%);
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    will-change: transform;
+  }
+
+  .blob-1 {
+    width: 42rem;
+    height: 42rem;
+    top: -12rem;
+    left: -10rem;
+    background: radial-gradient(circle, $violet 0%, transparent 65%);
+    animation: drift-1 26s ease-in-out infinite alternate;
+  }
+
+  .blob-2 {
+    width: 36rem;
+    height: 36rem;
+    top: 35%;
+    right: -12rem;
+    background: radial-gradient(circle, $magenta 0%, transparent 65%);
+    opacity: 0.2;
+    animation: drift-2 32s ease-in-out infinite alternate;
+  }
+
+  .blob-3 {
+    width: 30rem;
+    height: 30rem;
+    bottom: -10rem;
+    left: 20%;
+    background: radial-gradient(circle, #3b1cff 0%, transparent 65%);
+    opacity: 0.22;
+    animation: drift-1 38s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@keyframes drift-1 {
+  to {
+    transform: translate(12vw, 10vh) scale(1.15);
+  }
+}
+
+@keyframes drift-2 {
+  to {
+    transform: translate(-14vw, -8vh) scale(0.9);
+  }
+}
+
+// ---------- Typography helpers ----------
+.text-gradient {
+  background: linear-gradient(100deg, #fff 0%, $lavender 35%, $violet 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $lavender;
+}
+
+// ---------- Surfaces ----------
+.glass {
+  background: $surface;
+  border: 1px solid $border-soft;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+// Pointer-following glow + gradient border. Needs --mx/--my (see lib/spotlight.ts).
+.spotlight {
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  &::before {
+    z-index: -1;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(161, 53, 255, 0.14),
+      transparent 45%
+    );
+  }
+
+  &::after {
+    padding: 1px;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(214, 203, 244, 0.7),
+      transparent 50%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+  }
+
+  @media (hover: hover) {
+    &:hover::before,
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+// ---------- Buttons ----------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border-radius: 0.9rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+
+  svg {
+    width: 1.15em;
+    height: 1.15em;
+    transition: transform 0.25s ease;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.btn-primary {
+  color: #0b0019;
+  background: $gradient-accent;
+  box-shadow: $glow-magenta;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 60px 6px rgba(251, 0, 255, 0.32);
+
+      svg {
+        transform: translateX(3px);
+      }
+    }
+  }
+}
+
+.btn-ghost {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: $lavender;
+      color: $lavender;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ---------- Reveal on scroll ----------
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .bg-scene .blob {
+    animation: none;
+  }
+}
+
+// ---------- Hero portrait ----------
+.portrait {
+  position: relative;
+
+  // Rotating conic halo behind the cut-out photo.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 8% 4% 4%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, $violet, $magenta, $lavender, #3b1cff, $violet);
+    filter: blur(60px);
+    opacity: 0.45;
+    animation: spin 14s linear infinite;
+  }
+}
+
+// ---------- Marquee ----------
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+
+  &:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+// ---------- Code window syntax colors ----------
+.code-window {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+
+  .tk-key {
+    color: #c792ea;
+  }
+  .tk-var {
+    color: #82aaff;
+  }
+  .tk-type {
+    color: #ffcb6b;
+  }
+  .tk-prop {
+    color: $lavender;
+  }
+  .tk-str {
+    color: #c3e88d;
+  }
+  .tk-bool {
+    color: #f78c6c;
+  }
+  .tk-punc {
+    color: #89ddff;
+  }
+  .tk-com {
+    color: #676e95;
+    font-style: italic;
+  }
+
+  .code-line {
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+    transition-delay: calc(var(--i) * 90ms);
+  }
+
+  &.is-visible .code-line {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ---------- Skill bar ----------
+.skill-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+
+  > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, $lavender, $violet);
+    box-shadow: 0 0 14px rgba(161, 53, 255, 0.6);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  &.is-visible > span {
+    transform: scaleX(var(--level));
+  }
+}
+
+// ---------- Scroll progress ----------
+.scroll-progress {
+  transform-origin: left;
+  background: $gradient-accent;
+  box-shadow: 0 0 12px rgba(161, 53, 255, 0.8);
+}
+
+// Supported browsers drive the bar purely from scroll position, no JS.
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
