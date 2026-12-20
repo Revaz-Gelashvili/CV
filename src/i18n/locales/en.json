@@ -83,11 +83,19 @@
     "language": "Language",
     "links": "Links",
     "open": "Open command palette",
-    "hint": "to open"
+    "hint": "to open",
+    "motion": "Animations"
   },
   "notFound": {
     "title": "Page not found",
     "description": "This page does not exist or has been moved.",
     "back": "Back to home"
+  },
+  "perf": {
+    "auto": "Auto",
+    "high": "Full",
+    "medium": "Balanced",
+    "low": "Lite",
+    "label": "Effects"
   }
 }

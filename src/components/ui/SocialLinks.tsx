@@ -1,11 +1,15 @@
+import type { CSSProperties } from "react";
 import { socials } from "@/data/profile";
 import { cn } from "@/lib/cn";
+import { BrandIcon } from "./BrandIcon";
+import { brandColor } from "@/data/brands";
 
 interface SocialLinksProps {
   className?: string;
   size?: "sm" | "md";
 }
 
+/** Glass icon tiles; each lights up in its brand colour on hover/focus. */
 export function SocialLinks({ className, size = "md" }: SocialLinksProps) {
   return (
     <ul className={cn("flex flex-wrap items-center gap-2", className)}>
@@ -17,12 +21,16 @@ export function SocialLinks({ className, size = "md" }: SocialLinksProps) {
             rel="noopener noreferrer"
             aria-label={s.name}
             title={s.name}
+            style={{ "--brand": brandColor(s.icon) } as CSSProperties}
             className={cn(
-              "inline-flex items-center justify-center rounded-xl transition-transform duration-300 hover:-translate-y-1 hover:scale-105",
+              "brand-tile inline-flex items-center justify-center rounded-xl",
               size === "md" ? "h-12 w-12" : "h-11 w-11",
             )}
           >
-            <img src={s.icon} alt="" className="h-full w-full" width="48" height="48" />
+            <BrandIcon
+              name={s.icon}
+              className={size === "md" ? "h-5 w-5" : "h-[1.1rem] w-[1.1rem]"}
+            />
           </a>
         </li>
       ))}

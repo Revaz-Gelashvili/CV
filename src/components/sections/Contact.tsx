@@ -1,5 +1,8 @@
 import { useTranslation } from "react-i18next";
+import type { CSSProperties } from "react";
 import { socials } from "@/data/profile";
+import { BrandIcon } from "@/components/ui/BrandIcon";
+import { brandColor } from "@/data/brands";
 import { trackSpotlight } from "@/lib/spotlight";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -38,15 +41,12 @@ export function Contact() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex h-full items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-lavender/50 hover:bg-white/[0.06] lg:flex-col lg:items-center lg:p-5 lg:text-center"
+                    style={{ "--brand": brandColor(s.icon) } as CSSProperties}
+                    className="brand-card group flex h-full items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.06] lg:flex-col lg:items-center lg:p-5 lg:text-center"
                   >
-                    <img
-                      src={s.icon}
-                      alt=""
-                      className="h-11 w-11 shrink-0"
-                      width="44"
-                      height="44"
-                    />
+                    <span className="brand-tile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
+                      <BrandIcon name={s.icon} className="h-5 w-5" />
+                    </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold text-white">{s.name}</span>
                       <span className="block truncate font-mono text-xs text-white/45">

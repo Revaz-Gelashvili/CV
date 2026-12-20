@@ -5,6 +5,7 @@ import { useInView } from "@/hooks/useInView";
 import { cn } from "@/lib/cn";
 import { trackSpotlight } from "@/lib/spotlight";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { BrandIcon } from "@/components/ui/BrandIcon";
 
 export function Skills() {
   const { t } = useTranslation();
@@ -33,13 +34,7 @@ export function Skills() {
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.04] ring-1 ring-white/[0.06] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 sm:h-14 sm:w-14">
-                  <img
-                    src={s.icon}
-                    alt=""
-                    className="h-7 w-7 object-contain sm:h-9 sm:w-9"
-                    width="36"
-                    height="36"
-                  />
+                  <BrandIcon name={s.icon} colored className="h-6 w-6 sm:h-8 sm:w-8" />
                 </span>
                 <span className="font-mono text-xl font-bold text-white/85 tabular-nums sm:text-2xl">
                   {s.level}

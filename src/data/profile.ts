@@ -1,13 +1,9 @@
-import Fiverr from "@/assets/social/fiverr.svg";
-import GitHub from "@/assets/social/github.svg";
-import LinkedIn from "@/assets/social/linkedin.svg";
-import Telegram from "@/assets/social/telegram.svg";
-import Facebook from "@/assets/social/facebook.svg";
+import type { BrandName } from "./brands";
 
 export interface SocialLink {
   name: string;
   href: string;
-  icon: string;
+  icon: BrandName;
   handle: string;
 }
 
@@ -18,19 +14,19 @@ export const profile = {
 } as const;
 
 export const socials: readonly SocialLink[] = [
-  { name: "GitHub", href: profile.github, icon: GitHub, handle: "Revaz-Gelashvili" },
+  { name: "GitHub", href: profile.github, icon: "github", handle: "Revaz-Gelashvili" },
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/revaz-gelashvili-676667388/",
-    icon: LinkedIn,
+    icon: "linkedin",
     handle: "revaz-gelashvili",
   },
-  { name: "Telegram", href: "https://t.me/re_gel", icon: Telegram, handle: "@re_gel" },
-  { name: "Fiverr", href: "http://www.fiverr.com/s/1qBGZo9", icon: Fiverr, handle: "Fiverr" },
+  { name: "Telegram", href: "https://t.me/re_gel", icon: "telegram", handle: "@re_gel" },
+  { name: "Fiverr", href: "http://www.fiverr.com/s/1qBGZo9", icon: "fiverr", handle: "Fiverr" },
   {
     name: "Facebook",
     href: "https://www.facebook.com/revaz.gelashvili.2025",
-    icon: Facebook,
+    icon: "facebook",
     handle: "revaz.gelashvili",
   },
 ];

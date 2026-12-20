@@ -65,3 +65,17 @@ describe("App", () => {
     expect(screen.getByRole("heading", { name: "404" })).toBeInTheDocument();
   });
 });
+
+describe("performance modes", () => {
+  it("applies the chosen effects level to <html data-perf>", async () => {
+    const user = userEvent.setup();
+    await renderApp();
+    expect(document.documentElement.dataset.perf).toBe("high");
+    const toggle = screen.getByRole("button", { name: /Effects:/ });
+    await user.click(toggle); // auto → high
+    await user.click(toggle); // high → medium
+    await user.click(toggle); // medium → low
+    expect(document.documentElement.dataset.perf).toBe("low");
+    expect(localStorage.getItem("cv-motion")).toBe("low");
+  });
+});

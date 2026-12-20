@@ -347,3 +347,131 @@
     transform: scaleX(1);
   }
 }
+
+// ---------- Brand icon tiles ----------
+// Set --brand on the tile or a parent; the icon picks up the brand colour on hover.
+.brand-tile {
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(10, 10, 10, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+a.brand-tile:hover,
+a.brand-tile:focus-visible,
+.brand-card:hover .brand-tile,
+.brand-card:focus-visible .brand-tile {
+  color: var(--brand, #{$lavender});
+  border-color: color-mix(in srgb, var(--brand, #{$lavender}) 55%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--brand, #{$lavender}) 35%, transparent);
+  transform: translateY(-2px);
+}
+
+.brand-card:hover,
+.brand-card:focus-visible {
+  border-color: color-mix(in srgb, var(--brand, #{$lavender}) 45%, transparent);
+}
+
+// ---------- Adaptive performance ----------
+// <html data-perf="high|medium|low"> is set by PerformanceProvider (see lib/performance.ts).
+
+// Paused: tab hidden, or a looping element scrolled out of view.
+html[data-paused] *,
+html[data-paused] *::before,
+html[data-paused] *::after,
+[data-offscreen] *,
+[data-offscreen]::before,
+[data-offscreen] *::before {
+  animation-play-state: paused !important;
+}
+
+// Composited layers for the elements that animate continuously.
+.portrait::before,
+.marquee-track,
+.animate-float {
+  will-change: transform;
+}
+
+html[data-perf="medium"] {
+  // Background glows stay put; everything else is unchanged.
+  .bg-scene .blob {
+    animation: none;
+  }
+}
+
+html[data-perf="low"] {
+  // Blur and backdrop-filter are the most expensive effects on weak GPUs.
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  header {
+    background-color: rgba(10, 10, 10, 0.94) !important;
+  }
+
+  .glass {
+    background: rgba(22, 18, 36, 0.92);
+  }
+
+  .bg-scene {
+    .blob {
+      animation: none;
+      filter: none;
+      opacity: 0.18;
+    }
+    .blob-2,
+    .blob-3 {
+      display: none;
+    }
+  }
+
+  // No looping decorative motion.
+  .portrait::before {
+    animation: none;
+    filter: blur(32px);
+    opacity: 0.3;
+  }
+  .animate-float,
+  .animate-pulse-dot {
+    animation: none !important;
+  }
+  .marquee-track {
+    animation-duration: 80s;
+  }
+
+  // Spotlight hover effects off.
+  .spotlight::before,
+  .spotlight::after {
+    display: none;
+  }
+
+  // Reveals become short fades; bars and code appear without long staggers.
+  .reveal {
+    transform: none;
+    transition: opacity 0.35s ease;
+    transition-delay: 0ms;
+  }
+  .skill-bar > span {
+    transition-duration: 0.5s;
+    transition-delay: 0ms;
+  }
+  .code-window .code-line {
+    transition-delay: 0ms;
+  }
+
+  // Large blurred decorative glows.
+  .blur-2xl,
+  .blur-\[100px\] {
+    filter: none !important;
+    opacity: 0.35;
+  }
+}

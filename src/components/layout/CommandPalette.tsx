@@ -14,7 +14,10 @@ import { LANGUAGE_LABELS, LANGUAGES } from "@/i18n/config";
 import { useLanguage } from "@/i18n/useLanguage";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import { cn } from "@/lib/cn";
-import { ArrowUpRight, Globe, Hash, Search } from "@/components/ui/Icons";
+import { Globe, Hash, Search, Zap } from "@/components/ui/Icons";
+import { PERF_MODES } from "@/lib/performance";
+import { usePerformance } from "@/perf/context";
+import { BrandIcon } from "@/components/ui/BrandIcon";
 
 interface Command {
   id: string;
@@ -33,6 +36,7 @@ interface CommandPaletteProps {
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguage();
+  const perf = usePerformance();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -61,16 +65,24 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         icon: <Globe className="h-4 w-4" />,
         run: () => setLanguage(lng),
       })),
+      ...PERF_MODES.map((m) => ({
+        id: `perf-${m}`,
+        group: t("palette.motion"),
+        label: m === "auto" ? `${t("perf.auto")} · ${t(`perf.${perf.detected}`)}` : t(`perf.${m}`),
+        hint: m === perf.mode ? "✓" : undefined,
+        icon: <Zap className="h-4 w-4" />,
+        run: () => perf.setMode(m),
+      })),
       ...socials.map((s) => ({
         id: `link-${s.name}`,
         group: t("palette.links"),
         label: s.name,
         hint: s.handle,
-        icon: <ArrowUpRight className="h-4 w-4" />,
+        icon: <BrandIcon name={s.icon} className="h-4 w-4" />,
         run: () => window.open(s.href, "_blank", "noopener,noreferrer"),
       })),
     ];
-  }, [t, language, setLanguage]);
+  }, [t, language, setLanguage, perf]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

@@ -1,10 +1,16 @@
 import { skills } from "@/data/skills";
+import { BrandIcon } from "@/components/ui/BrandIcon";
+import { usePauseOffscreen } from "@/hooks/usePauseOffscreen";
 
 /** Endless strip of technologies. The list is rendered twice for a seamless loop. */
 export function TechMarquee() {
+  const ref = usePauseOffscreen();
   const items = [...skills, ...skills];
   return (
-    <div className="marquee relative overflow-hidden border-y border-white/[0.06] bg-white/[0.015] py-5">
+    <div
+      ref={ref}
+      className="marquee relative overflow-hidden border-y border-white/[0.06] bg-white/[0.015] py-5"
+    >
       <ul className="marquee-track flex w-max animate-marquee gap-12 pr-12">
         {items.map((s, i) => (
           <li
@@ -12,7 +18,7 @@ export function TechMarquee() {
             aria-hidden={i >= skills.length}
             className="flex items-center gap-3 text-base font-semibold whitespace-nowrap text-white/60 sm:text-lg"
           >
-            <img src={s.icon} alt="" className="h-7 w-7 object-contain sm:h-8 sm:w-8" />
+            <BrandIcon name={s.icon} colored className="h-6 w-6 sm:h-7 sm:w-7" />
             {s.name}
           </li>
         ))}
