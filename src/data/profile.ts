@@ -9,7 +9,7 @@ export interface SocialLink {
 
 export const profile = {
   name: "Revaz Gelashvili",
-  role: "Front-End Developer",
+  role: "Full-Stack Developer",
   github: "https://github.com/Revaz-Gelashvili",
 } as const;
 

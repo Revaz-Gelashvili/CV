@@ -37,7 +37,7 @@ const lines: ReactNode[] = [
     {"  "}
     <P>role</P>
     <U>: </U>
-    <S>Junior+ Front-End Developer</S>
+    <S>Junior+ Full-Stack Developer</S>
     <U>,</U>
   </>,
   <>

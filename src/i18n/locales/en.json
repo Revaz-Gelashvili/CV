@@ -4,7 +4,7 @@
     "link1": "Skills",
     "link2": "Projects",
     "link3": "Contact",
-    "position": "Frontend Developer",
+    "position": "Full-Stack Developer",
     "link4": "About",
     "skip": "Skip to content",
     "menu": "Open menu",
@@ -23,7 +23,7 @@
       "languages": "site languages"
     },
     "scroll": "Scroll",
-    "eyebrow": "Junior+ Front-End Developer · Tbilisi",
+    "eyebrow": "Junior+ Full-Stack Developer · Tbilisi",
     "accent": "Gelashvili",
     "cta": "Write to me"
   },
@@ -112,10 +112,10 @@
   },
   "about": {
     "title": "About Me",
-    "description": "I'm a 21-year-old front-end developer from Tbilisi focused on pixel-perfect, fully responsive interfaces. My stack is React, TypeScript and modern CSS; my studies in Business Administration add project management, planning and team communication, so I can align technical solutions with business goals. I learn fast and enjoy high standards.",
+    "description": "I'm a 21-year-old full-stack developer from Tbilisi. On the front end I build pixel-perfect, fully responsive interfaces with React, TypeScript and modern CSS; on the back end I work with Node.js, Express and Firebase. My studies in Business Administration add project management, planning and team communication, so I can align technical solutions with business goals. I learn fast and enjoy high standards.",
     "localTime": "Time in Tbilisi",
     "card": {
-      "role": "Junior+ Front-End Developer",
+      "role": "Junior+ Full-Stack Developer",
       "location": "Tbilisi, Georgia",
       "age": "21 years old",
       "status": "Open to work",
@@ -254,8 +254,8 @@
     "button": "Share this CV",
     "title": "Share my CV",
     "subtitle": "Send the link to a recruiter, a colleague or a friend.",
-    "text": "Revaz Gelashvili — Front-End Developer (React, TypeScript). CV:",
-    "subject": "Revaz Gelashvili — Front-End Developer CV",
+    "text": "Revaz Gelashvili — Full-Stack Developer (React, TypeScript, Node.js). CV:",
+    "subject": "Revaz Gelashvili — Full-Stack Developer CV",
     "copy": "Copy",
     "copied": "Copied!",
     "copyLabel": "Copy link",

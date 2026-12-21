@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Revaz-Gelashvili/CV/actions/workflows/ci.yml/badge.svg)](https://github.com/Revaz-Gelashvili/CV/actions/workflows/ci.yml)
 
-Personal portfolio of a front-end developer. Live: **https://revaz-gelashvili.github.io/CV/**
+Personal portfolio of a full-stack developer. Live: **https://revaz-gelashvili.github.io/CV/**
 
 ![Preview](public/og-image.jpg)
 
