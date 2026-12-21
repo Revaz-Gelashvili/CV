@@ -369,10 +369,33 @@ a.brand-tile:focus-visible,
 
 // ---------- Accent gradient text (lavender → indigo → teal) ----------
 .text-gradient-accent {
-  background: linear-gradient(95deg, #c7c2ff 0%, #8b8cff 45%, #6366f1 70%, #2de2c3 110%);
+  --text-grad: linear-gradient(95deg, #c7c2ff 0%, #8b8cff 45%, #6366f1 70%, #2de2c3 110%);
+}
+
+// Gradient text. When the text is split into animated words (SplitText),
+// the gradient is painted on each word, not on the parent: Chrome can drop
+// a parent's background-clip:text after a repaint when its text sits in
+// transformed children, leaving the words invisible until the next repaint.
+.text-gradient-accent,
+.reveal-heading h2 {
+  background-image: var(--text-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+
+  &:has(.split-word) {
+    background-image: none;
+  }
+
+  .split-word {
+    // Room for descenders and overhang inside the word's own paint box.
+    padding: 0 0.06em 0.14em;
+    margin: 0 -0.06em -0.14em;
+    background-image: var(--text-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 // ---------- Hero light beam ----------
@@ -2012,10 +2035,7 @@ html[data-perf="low"] {
   }
 
   h2 {
-    background-image: linear-gradient(180deg, #ffffff 30%, #c7d2fe 110%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    --text-grad: linear-gradient(180deg, #ffffff 30%, #c7d2fe 110%);
   }
 }
 
@@ -2635,10 +2655,10 @@ html[data-theme="light"] {
     color: #4f46e5;
   }
   .text-gradient-accent {
-    background-image: linear-gradient(95deg, #4f46e5 0%, #6366f1 35%, #9333ea 65%, #0d9488 105%);
+    --text-grad: linear-gradient(95deg, #4f46e5 0%, #6366f1 35%, #9333ea 65%, #0d9488 105%);
   }
   .reveal-heading h2 {
-    background-image: linear-gradient(180deg, #11122b 35%, #4338ca 120%);
+    --text-grad: linear-gradient(180deg, #11122b 35%, #4338ca 120%);
   }
   .reveal-heading::before {
     background: radial-gradient(closest-side, rgba(129, 140, 248, 0.22), transparent);
