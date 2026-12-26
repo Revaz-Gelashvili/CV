@@ -10,6 +10,9 @@ export function ProjectCard({ project }: { project: Project }) {
   const { t } = useTranslation();
   const title = t(`projects.${project.id}.title`);
   const featured = project.featured === true;
+  // Featured and wide cards share the side-by-side layout; wide mirrors it.
+  const wide = project.wide === true && !featured;
+  const row = featured || wide;
   // Each card pauses its cover animations while it is off-screen.
   const pauseRef = usePauseOffscreen<HTMLElement>();
   const url = new URL(project.live);
@@ -25,12 +28,13 @@ export function ProjectCard({ project }: { project: Project }) {
         "spotlight glass group flex h-full flex-col overflow-hidden rounded-3xl p-3 transition-transform duration-500 sm:p-4",
         "hover:-translate-y-1",
         featured && "featured-card theme-dark border-indigo/40 sm:p-5 lg:flex-row lg:gap-6",
+        wide && "sm:p-5 lg:flex-row-reverse lg:gap-6",
       )}
     >
       <div
         className={cn(
           "relative overflow-hidden rounded-2xl ring-1 ring-white/[0.08]",
-          featured && "lg:min-h-[16rem] lg:w-[46%] lg:shrink-0",
+          row && "lg:min-h-[16rem] lg:w-[46%] lg:shrink-0",
         )}
       >
         <ProjectCover
@@ -39,7 +43,7 @@ export function ProjectCard({ project }: { project: Project }) {
           featured={featured}
           className={cn(
             "aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-[1.03]",
-            featured && "lg:absolute lg:inset-0 lg:aspect-auto lg:h-full",
+            row && "lg:absolute lg:inset-0 lg:aspect-auto lg:h-full",
           )}
         />
         {featured && (
@@ -52,13 +56,13 @@ export function ProjectCard({ project }: { project: Project }) {
       <div
         className={cn(
           "flex flex-1 flex-col px-2 pt-5 pb-2",
-          featured && "lg:max-w-xl lg:justify-center lg:px-0 lg:py-2",
+          row && "lg:max-w-xl lg:justify-center lg:px-0 lg:py-2",
         )}
       >
         <h3
           className={cn(
             "font-bold text-white",
-            featured ? "text-2xl sm:text-[1.75rem]" : "text-xl sm:text-2xl",
+            row ? "text-2xl sm:text-[1.75rem]" : "text-xl sm:text-2xl",
           )}
         >
           {/* Stretched link: the whole card opens the live site. */}
@@ -75,7 +79,7 @@ export function ProjectCard({ project }: { project: Project }) {
           className={cn(
             "mt-3",
             featured ? "text-white/75" : "text-neutral-400",
-            featured ? "text-base sm:text-lg" : "text-sm sm:text-base",
+            row ? "text-base sm:text-lg" : "text-sm sm:text-base",
           )}
         >
           {t(`projects.${project.id}.description`)}
@@ -97,7 +101,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <div
           className={cn(
             "mt-auto flex items-center gap-5 pt-6 text-sm font-semibold",
-            featured && "lg:mt-0",
+            row && "lg:mt-0",
           )}
         >
           <span className="inline-flex items-center gap-1.5 text-white transition-colors group-hover:text-lavender">

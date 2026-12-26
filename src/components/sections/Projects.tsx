@@ -9,7 +9,7 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
 
-/** Bento grid: a compact full-width featured card, the rest in threes, a slim GitHub strip last. */
+/** Bento grid: full-width featured and wide cards, the rest in threes, a slim GitHub strip last. */
 export function Projects() {
   const { t } = useTranslation();
   const pauseRef = usePauseOffscreen<HTMLElement>();
@@ -34,7 +34,7 @@ export function Projects() {
               as="li"
               key={p.id}
               delay={(i % 3) * 80}
-              className={cn(p.featured && "sm:col-span-2 lg:col-span-3")}
+              className={cn((p.featured || p.wide) && "sm:col-span-2 lg:col-span-3")}
             >
               <ProjectCard project={p} />
             </Reveal>

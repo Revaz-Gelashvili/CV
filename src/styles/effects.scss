@@ -976,6 +976,16 @@ a.brand-tile:focus-visible,
     stroke: rgba(255, 255, 255, 0.07);
     animation: poster 3s ease-in-out infinite;
   }
+  .cover-shelf {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .cover-spine-band {
+    fill: var(--ca);
+    opacity: 0.75;
+  }
   .cover-area {
     fill: color-mix(in srgb, var(--ca) 16%, transparent);
   }

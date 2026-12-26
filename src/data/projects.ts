@@ -1,6 +1,7 @@
 /** Keys under `projects.*` in the locale files. */
 export type ProjectId =
   | "realEstateWebsite"
+  | "bookvica"
   | "wishlist"
   | "currency"
   | "find-film"
@@ -9,7 +10,8 @@ export type ProjectId =
   | "final-project";
 
 /** Which illustration the card cover draws (see ProjectCover). */
-export type CoverKind = "estate" | "voice" | "movies" | "currency" | "search" | "weather" | "orbit";
+export type CoverKind =
+  "estate" | "books" | "voice" | "movies" | "currency" | "search" | "weather" | "orbit";
 
 export interface Project {
   id: ProjectId;
@@ -19,6 +21,8 @@ export interface Project {
   /** Technologies confirmed by the project's repository or the CV. */
   tags: readonly string[];
   featured?: boolean;
+  /** Full-width card with the cover beside the text on large screens. */
+  wide?: boolean;
 }
 
 const gh = (repo: string) => `https://github.com/Revaz-Gelashvili/${repo}`;
@@ -30,6 +34,13 @@ export const projects: readonly Project[] = [
     live: "https://www.nestia.ge",
     tags: [],
     featured: true,
+  },
+  {
+    id: "bookvica",
+    cover: "books",
+    live: "https://bookvica.ge",
+    tags: [],
+    wide: true,
   },
   {
     id: "saubari",

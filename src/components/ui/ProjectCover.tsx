@@ -6,6 +6,7 @@ import { usePerformance } from "@/perf/context";
 /** Accent pair per cover: glow colour and secondary tint, all on the site's indigo base. */
 const ACCENTS: Record<CoverKind, [string, string]> = {
   estate: ["#818cf8", "#a855f7"],
+  books: ["#e8b86d", "#a78bfa"],
   voice: ["#2de2c3", "#6366f1"],
   movies: ["#f472b6", "#8b5cf6"],
   currency: ["#34d399", "#2de2c3"],
@@ -28,6 +29,15 @@ const GLYPHS: Record<CoverKind, ReactNode> = {
       <path {...glyph} d="M3 10.5 12 3l9 7.5" />
       <path {...glyph} d="M5 9v11h14V9" />
       <path {...glyph} d="M10 20v-6h4v6" />
+    </>
+  ),
+  books: (
+    <>
+      <path
+        {...glyph}
+        d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"
+      />
+      <path {...glyph} d="M12 6v13.5" />
     </>
   ),
   voice: (
@@ -67,6 +77,33 @@ const GLYPHS: Record<CoverKind, ReactNode> = {
     </>
   ),
 };
+
+/** Book spines for the "books" cover: [width, height], laid out left to right. */
+const SPINES: readonly (readonly [number, number])[] = [
+  [14, 52],
+  [18, 60],
+  [12, 46],
+  [22, 64],
+  [16, 56],
+  [11, 42],
+  [20, 58],
+  [14, 50],
+  [18, 62],
+  [12, 44],
+  [24, 66],
+  [16, 54],
+  [14, 48],
+  [20, 60],
+  [12, 46],
+  [18, 56],
+];
+/** Left edge of each spine: 3px gaps, a little extra room before each leaning book. */
+const SPINE_X: readonly number[] = SPINES.reduce<number[]>((xs, _, i) => {
+  const prev = SPINES[i - 1];
+  xs.push(prev ? (xs[i - 1] ?? 0) + prev[0] + 3 + (i % 6 === 4 ? 6 : 0) : -6);
+  return xs;
+}, []);
+const SHELVES = [92, 182] as const;
 
 /** Kind-specific background drawing, 320×200, cropped to fill. */
 /** `motion` false: SMIL is skipped (it ignores CSS pausing and repaints the SVG). */
@@ -113,6 +150,44 @@ function Scene({ kind, motion }: { kind: CoverKind; motion: boolean }) {
                 transform="translate(0 -6)"
               />
               <circle r="2.2" cy="-11" fill="#0b0b14" />
+            </g>
+          ))}
+        </>
+      );
+    case "books":
+      return (
+        <>
+          {/* Two shelves of antique book spines */}
+          {SHELVES.map((base) => (
+            <g key={base}>
+              {SPINES.map(([w, h], i) => {
+                const x = SPINE_X[i] ?? 0;
+                const lean = i % 6 === 4;
+                return (
+                  <g key={i} transform={lean ? `rotate(-11 ${x + w} ${base})` : undefined}>
+                    <rect
+                      x={x}
+                      y={base - h}
+                      width={w}
+                      height={h}
+                      rx="2"
+                      className={i % 3 === 1 ? "cover-block" : "cover-poster"}
+                      style={{ animationDelay: `${((i + base) % 5) * 0.5}s` }}
+                    />
+                    {i % 3 === 0 && (
+                      <rect
+                        x={x + 2}
+                        y={base - h + 9}
+                        width={w - 4}
+                        height="3"
+                        rx="1"
+                        className="cover-spine-band"
+                      />
+                    )}
+                  </g>
+                );
+              })}
+              <path d={`M-10 ${base + 2} H330`} className="cover-shelf" />
             </g>
           ))}
         </>
